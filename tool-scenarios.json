@@ -1,0 +1,22 @@
+[
+  {
+    "id": "population-metroville",
+    "question": "How many people live in Metroville?",
+    "expectedTool": "lookup_population"
+  },
+  {
+    "id": "distance-convert",
+    "question": "Convert 10 kilometers to miles.",
+    "expectedTool": "convert_distance"
+  },
+  {
+    "id": "timezone-aurora",
+    "question": "What time zone is Port Aurora in?",
+    "expectedTool": "get_timezone"
+  },
+  {
+    "id": "population-lakeside",
+    "question": "What is the population of Lakeside?",
+    "expectedTool": "lookup_population"
+  }
+]

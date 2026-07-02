@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+optimized*.json
+scoreboard*.md
+PUBLISH.md

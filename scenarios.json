@@ -1,0 +1,26 @@
+[
+  {
+    "id": "lighthouse-lens",
+    "question": "What made Augustin Fresnel's lighthouse lens useful for navigation?",
+    "groundingContext": "Augustin Fresnel developed a lighthouse lens made from concentric glass prisms. The design concentrated light into a stronger beam while using less glass than a thick conventional lens. This helped ships see lighthouse signals from farther away.",
+    "referenceAnswer": "Fresnel's concentric-prism lens concentrated light into a stronger beam with less glass, letting ships see lighthouse signals from farther away. [context]"
+  },
+  {
+    "id": "seed-vault",
+    "question": "Why is the Svalbard Global Seed Vault kept cold and remote?",
+    "groundingContext": "The Svalbard Global Seed Vault stores duplicate seed samples from gene banks around the world. Its Arctic location and permafrost help keep the seeds frozen even if mechanical cooling fails. The remote site also reduces the risk of damage from many human-made hazards.",
+    "referenceAnswer": "It is cold and remote so duplicate seed samples stay frozen, aided by Arctic permafrost, and face less risk from many human-made hazards. [context]"
+  },
+  {
+    "id": "roman-concrete",
+    "question": "What property helped some ancient Roman concrete last in marine environments?",
+    "groundingContext": "Some ancient Roman marine concrete used volcanic ash mixed with lime and seawater. Minerals formed within the concrete over time, helping fill cracks and strengthen the material when exposed to seawater.",
+    "referenceAnswer": "Volcanic ash, lime, and seawater formed minerals over time that filled cracks and strengthened the concrete in seawater. [context]"
+  },
+  {
+    "id": "pollination",
+    "question": "How do bees help many flowering plants reproduce?",
+    "groundingContext": "When bees visit flowers to collect nectar and pollen, pollen grains can stick to their bodies. As bees move between flowers, some pollen is transferred to other blossoms. This transfer can fertilize the plants and allow seeds or fruit to develop.",
+    "referenceAnswer": "Bees move pollen between flowers while collecting nectar and pollen, which can fertilize plants so seeds or fruit develop. [context]"
+  }
+]
