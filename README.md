@@ -2,7 +2,7 @@
 
 ## What it is
 
-Attune is a local .NET spike for reflectively optimizing an `IChatClient` `ChatOptions` overlay. It runs candidate overlays against local scenarios and scores them with Microsoft.Extensions.AI.Evaluation.
+Attune is a local .NET spike for reflectively optimizing an `IChatClient` `ChatOptions` overlay. It runs candidate overlays against local scenarios and scores them with Microsoft.Extensions.AI.Evaluation. It covers the same four optimization *targets* as Microsoft Foundry's Agent Optimizer — **instructions, tools, model selection, and skills** — in a small, standalone, file-based form.
 
 This is an experiment, not a supported package.
 
@@ -21,6 +21,12 @@ dotnet user-secrets set AzureOpenAI:SystemDeployment "<placeholder-chat-deployme
 dotnet user-secrets set AzureOpenAI:JudgeDeployment "<placeholder-judge-deployment>" --id Attune.Local.Spike
 ```
 
+For model selection (sample 09), optionally set a comma-separated search space of deployments; it falls back to the single `SystemDeployment` when unset:
+
+```bash
+dotnet user-secrets set "AzureOpenAI:SystemDeployments" "<deployment-a>,<deployment-b>" --id Attune.Local.Spike
+```
+
 Authentication uses `DefaultAzureCredential`, so run `az login` first if needed.
 
 ## Run
@@ -36,34 +42,48 @@ Run it from the repository root: it reads `scenarios.json` / `tool-scenarios.jso
 
 ## Samples
 
-The [`samples/`](samples/README.md) directory holds focused, standalone .NET 10 file-based apps — three **offline** (no Azure) primitives and four **live** samples — each showcasing one feature, from the overlay artifact through the full optimization pipeline. See [`samples/README.md`](samples/README.md) for the index and run commands.
+The [`samples/`](samples/README.md) directory holds focused, standalone .NET 10 file-based apps — four **offline** (no Azure) samples and seven **live** ones — each showcasing one feature, from the overlay artifact through the four optimization targets, the full pipeline, and a Foundry `.agent_configs/` export. See [`samples/README.md`](samples/README.md) for the index and run commands.
 
-## Optimization stages
+## Optimization targets
 
-Attune runs in two stages, and both **optimize on a training split and report on a held-out validation split**, so the headline numbers are not measured on the data the optimizer tuned against. Tag any scenario with `"split": "validation"` to hold it out; everything else is training data.
+Attune covers the four optimization *targets* that Microsoft Foundry's [Agent Optimizer](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview#optimization-targets) exposes, mapped onto a serializable `ChatOptionsOverlay`:
 
-1. **Stage 1: instruction optimization** tunes the serializable `ChatOptions` overlay instructions for short grounded QA scenarios. The scenario set includes deliberate *hard/negative* items whose context does **not** contain the asked-for fact, so the evaluators can tell a faithful "the context does not state it" answer apart from a confident hallucination.
-2. **Stage 2: tool description optimization** starts from the Stage 1 instructions, then rewrites local tool descriptions so the model selects the right tool and extracts correct parameters. The registry also exposes generic *distractor* tools (`lookup_stat`, `convert_units`, `get_city_info`) next to the specific ones.
+| Foundry target | Foundry config | Attune | Sample |
+| --- | --- | --- | --- |
+| **Instruction tuning** — rewrite the system prompt | `instructions.md` | `ReflectiveOptimizer` → `overlay.Instructions` | 04 |
+| **Tool optimization** — improve tool/param *descriptions* (not types/defaults) | `tools.json` | `ToolReflectiveOptimizer` → `overlay.ToolDescriptions` | 05 |
+| **Model selection** — pick the best model for quality-to-cost | `model_search_space` | `ModelSelectionOptimizer` → `overlay.Model` | 09 |
+| **Skill improvement** — refine each skill's *body* (descriptions fixed); also **discover** new skills | `skills/` (`SKILL.md`) | `SkillReflectiveOptimizer` → `overlay.Skills` | 10 |
 
-If `tool-scenarios.json` is present, the run continues into Stage 2. Remove or rename `tool-scenarios.json` to run Stage 1 only.
+Attune also mirrors Foundry's **two-model split**: the *evaluation* model that scores answers is Attune's judge client, and the *optimization* model that proposes candidates is Attune's reflector client.
+
+Every target **optimizes on a training split and reports on a held-out validation split**, so the headline numbers are not measured on the data the optimizer tuned against. Tag any scenario with `"split": "validation"` to hold it out; everything else is training data.
+
+1. **Instruction optimization** tunes the overlay instructions for short grounded QA scenarios. The scenario set includes deliberate *hard/negative* items whose context does **not** contain the asked-for fact, so the evaluators can tell a faithful "the context does not state it" answer apart from a confident hallucination.
+2. **Tool description optimization** starts from the instructions, then rewrites local tool descriptions so the model selects the right tool and extracts correct parameters. The registry also exposes generic *distractor* tools (`lookup_stat`, `convert_units`, `get_city_info`) next to the specific ones.
+3. **Model selection** holds the instruction/tools/skills fixed and evaluates the same scenarios across several model deployments, choosing the winner by a tunable objective `quality − λ·normalizedTokens`. Cost is measured in **tokens** (a cost proxy — no dollars); the full quality-vs-tokens table is printed so you can apply your own token→$ mapping.
+4. **Skill optimization** treats reusable, named instruction fragments ("skills") as a target. It **improves** a pre-authored skill's *body* (its description stays fixed) and **discovers** brand-new skills for recurring failures no skill covered, deduping and capping the skill count to guard against runaway prompt growth. Skills apply by **progressive disclosure**: the model always sees the skill catalog (name + description), but a skill's full body is injected only when the task matches its description.
+
+The end-to-end `07-full-pipeline.cs` runs the instruction + tool targets. If `tool-scenarios.json` is present, the run continues into tool optimization; remove or rename it to run instructions only. Model selection and skills are demonstrated by samples 09 and 10. Sample 11 (`11-foundry-config-export.cs`, offline) projects one overlay into Foundry's `.agent_configs/<agent>/` layout (`metadata.yaml` + `instructions.md` + `tools.json` + `skills/<name>/SKILL.md`), making the mapping in the table above concrete.
 
 ## Scoring
 
-Stage 1 scores each answer with a composite: **Equivalence** (answer vs reference — the primary discriminating signal) + **F1** + a required **`[context]` citation** + a small **latency** term, with **Groundedness demoted to a hallucination guardrail** that only subtracts when an answer drifts off the supplied context. Groundedness sits at ~5/5 on easy grounded items, so weighting it directly added no optimization signal; the guardrail instead bites on the hard/negative items.
+Instruction (and skill) answers are scored with a composite: **Equivalence** (answer vs reference — the primary discriminating signal) + **F1** + a required **`[context]` citation** + a small **latency** term, with **Groundedness demoted to a hallucination guardrail** that only subtracts when an answer drifts off the supplied context. Groundedness sits at ~5/5 on easy grounded items, so weighting it directly added no optimization signal; the guardrail instead bites on the hard/negative items.
 
-Stage 2 scores with a deterministic expected-tool check plus `ToolCallAccuracyEvaluator` and `TaskAdherenceEvaluator` from Microsoft.Extensions.AI.Evaluation.
+Tool selection is scored with a deterministic expected-tool check plus `ToolCallAccuracyEvaluator` and `TaskAdherenceEvaluator` from Microsoft.Extensions.AI.Evaluation. **Token usage** is captured on every run (via `UsageDetails`) and surfaced as a `TokensTotal` metric — Attune's cost proxy for model selection.
 
 ## Verified results (held-out validation)
 
-| Stage | Focus | Baseline | Optimized |
+| Target | Focus | Baseline | Optimized |
 | --- | --- | ---: | ---: |
-| Stage 1 | Instructions | 0.682 | 0.898 |
-| Stage 2 | Tool descriptions | 0.863 | 0.938 |
+| Instructions | System prompt | 0.682 | 0.898 |
+| Tools | Tool descriptions | 0.863 | 0.938 |
 
 Numbers are measured on the held-out validation split and vary run to run with a live judge. What actually moves:
 
-- **Stage 1**: the optimized instruction reliably adds the `[context]` citation (0% → 100% on the held-out set) and answers the hard/negative items by stating the context does not contain the fact instead of guessing. On the training split, baseline Equivalence/Groundedness are ~4.5/4.75 (pulled down by the hard items) and rise to ~5.0 after optimization.
-- **Stage 2**: with informative tool *names*, a capable model already selects the correct tool ~100% of the time — even from vague default descriptions and with distractors present — so expected-tool rate is not the bottleneck. The measurable, held-out win is **task adherence** (faithful tool use / parameter extraction), which improves from ~2.25 to ~3.75 (of 5).
+- **Instructions**: the optimized instruction reliably adds the `[context]` citation (0% → 100% on the held-out set) and answers the hard/negative items by stating the context does not contain the fact instead of guessing. On the training split, baseline Equivalence/Groundedness are ~4.5/4.75 (pulled down by the hard items) and rise to ~5.0 after optimization.
+- **Tools**: with informative tool *names*, a capable model already selects the correct tool ~100% of the time — even from vague default descriptions and with distractors present — so expected-tool rate is not the bottleneck. The measurable, held-out win is **task adherence** (faithful tool use / parameter extraction), which improves from ~2.25 to ~3.75 (of 5).
+- **Model selection** and **skills** are demonstrated live by samples 09 and 10; their numbers depend on the deployments and skill set you supply, so they are not pinned here.
 
 ## Design notes
 
@@ -85,3 +105,11 @@ Attune separates two concerns that are easy to conflate:
 
 - **Observability** — what happened on the wire (latency, tokens, the message trajectory) — is handled by the **built-in `Microsoft.Extensions.AI` middleware**: `UseLogging()` for full request/response logging (sample 02) and `UseOpenTelemetry()` with `EnableSensitiveData` for GenAI-semantic spans plus the captured chat history (sample 08). These are richer and more idiomatic than a hand-rolled decorator, so an earlier bespoke `ObservedChatClient` was removed in favor of them.
 - **Evaluation** — does the answer earn score? — lives in the evaluators and harness. The `[context]` citation check and latency are turned into *metrics* by `ConsoleSignalsEvaluator` and the harness's own stopwatch, independent of any logging middleware. Observability is for humans reading traces; evaluation is the signal the optimizer actually optimizes.
+
+### Model selection: `Model` is a search decision, and cost is tokens
+
+`overlay.Model` is deliberately **not** projected into `ToChatOptions()` — it selects *which client* runs the candidate, not a decoding parameter. The harness resolves the system client from `overlay.Model` through a small `SystemClientPool` (a `Func<string, IChatClient>` the caller supplies, so `Attune.Core` stays provider-agnostic and single-deployment callers keep a one-client fast path). Cost is reported as **tokens**, never dollars: token usage is a stable, provider-neutral proxy, and a reader can multiply by their own per-1K price table. The objective `quality − λ·normalizedTokens` makes the quality/cost trade-off explicit and tunable (λ = 0 → pure quality).
+
+### Skills: progressive disclosure, improve *and* discover
+
+A `Skill` is a named instruction fragment with a fixed `Description` (its activation cue) and a refinable `Body`. Activation uses **progressive disclosure**: the composed instruction always advertises the whole skill *catalog* (names + descriptions) so the model knows what exists, but only the *bodies* of skills whose description matches the task are injected — keeping prompts small. The v1 activator is a deterministic token-overlap check behind an `ISkillActivator` seam (swap in an embedding/LLM activator later without touching the harness). The optimizer both **improves** existing skill bodies (never their descriptions) from failures where they fired, and **discovers** new skills for recurring failures nothing covered — deduping by name/description overlap and capping the total count to respect the token-growth trade-off.

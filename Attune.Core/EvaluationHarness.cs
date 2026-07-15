@@ -25,6 +25,7 @@ public sealed record CandidateReport(
     public double AverageGroundedness => AverageNumeric(GroundednessEvaluator.GroundednessMetricName);
     public double CitationRate => Examples.Count == 0 ? 0 : Examples.Average(e => BoolMetric(e, ConsoleSignalsEvaluator.CitationMetricName) ? 1.0 : 0.0);
     public double AverageLatencyMs => AverageNumeric(ConsoleSignalsEvaluator.LatencyMetricName);
+    public double AverageTokens => AverageNumeric(ConsoleSignalsEvaluator.TokensMetricName);
 
     private double AverageNumeric(string metricName) => Examples.Count == 0 ? 0 : Examples.Average(e => NumericMetric(e, metricName));
 
@@ -35,7 +36,7 @@ public sealed record CandidateReport(
         run.Metrics.TryGet(metricName, out BooleanMetric? metric) && metric.Value == true;
 }
 
-public sealed class EvaluationHarness(IChatClient systemClient, IChatClient judgeClient)
+public sealed class EvaluationHarness
 {
     private readonly CompositeEvaluator _evaluator = new(
         new F1Evaluator(),
@@ -43,7 +44,20 @@ public sealed class EvaluationHarness(IChatClient systemClient, IChatClient judg
         new ConsoleSignalsEvaluator(),
         new GroundednessEvaluator());
 
-    private readonly ChatConfiguration _judgeConfiguration = new(judgeClient);
+    private readonly SystemClientPool _systemClients;
+    private readonly ChatConfiguration _judgeConfiguration;
+
+    public EvaluationHarness(SystemClientPool systemClients, IChatClient judgeClient)
+    {
+        _systemClients = systemClients;
+        _judgeConfiguration = new ChatConfiguration(judgeClient);
+    }
+
+    // Convenience for the single-deployment path: no model search, always the one client.
+    public EvaluationHarness(IChatClient systemClient, IChatClient judgeClient)
+        : this(SystemClientPool.Single(systemClient), judgeClient)
+    {
+    }
 
     public async Task<CandidateReport> EvaluateAsync(
         int iteration,
@@ -51,6 +65,7 @@ public sealed class EvaluationHarness(IChatClient systemClient, IChatClient judg
         IReadOnlyList<ScenarioExample> examples,
         CancellationToken cancellationToken = default)
     {
+        IChatClient systemClient = _systemClients.Get(overlay.Model);
         List<ExampleRun> runs = [];
 
         foreach (ScenarioExample example in examples)
@@ -68,7 +83,11 @@ public sealed class EvaluationHarness(IChatClient systemClient, IChatClient judg
                     new F1EvaluatorContext(example.ReferenceAnswer),
                     new EquivalenceEvaluatorContext(example.ReferenceAnswer),
                     new GroundednessEvaluatorContext(example.GroundingContext),
-                    new RuntimeEvaluationContext(stopwatch.ElapsedMilliseconds)
+                    new RuntimeEvaluationContext(
+                        stopwatch.ElapsedMilliseconds,
+                        response.Usage?.InputTokenCount,
+                        response.Usage?.OutputTokenCount,
+                        response.Usage?.TotalTokenCount)
                 ],
                 cancellationToken);
 

@@ -7,6 +7,9 @@ namespace Attune.Core;
     DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
     PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
 [JsonSerializable(typeof(ChatOptionsOverlay))]
+[JsonSerializable(typeof(Skill))]
+[JsonSerializable(typeof(Skill[]))]
 [JsonSerializable(typeof(ScenarioExample[]))]
 [JsonSerializable(typeof(ToolScenarioExample[]))]
+[JsonSerializable(typeof(SkillScenarioExample[]))]
 internal sealed partial class AttuneJsonContext : JsonSerializerContext;

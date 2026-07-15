@@ -1,0 +1,47 @@
+[
+  {
+    "id": "pop-metroville",
+    "split": "train",
+    "question": "How many people live in Metroville?",
+    "groundingContext": "Metroville is a coastal city. According to the latest census, Metroville has a population of 2.3 million residents.",
+    "referenceAnswer": "Metroville has a population of 2.3 million residents. [context]",
+    "expectedSkill": "population-summary"
+  },
+  {
+    "id": "pop-rivertown",
+    "split": "train",
+    "question": "What is the population of Rivertown?",
+    "groundingContext": "Rivertown sits along the Cedar River. Rivertown is home to 540,000 people as of the most recent count.",
+    "referenceAnswer": "Rivertown's population is 540,000. [context]",
+    "expectedSkill": "population-summary"
+  },
+  {
+    "id": "pop-lakeside",
+    "split": "validation",
+    "question": "How many residents does Lakeside have?",
+    "groundingContext": "Lakeside is a lakefront town. Lakeside counts 128,000 inhabitants according to the regional demographics report.",
+    "referenceAnswer": "Lakeside has 128,000 residents. [context]",
+    "expectedSkill": "population-summary"
+  },
+  {
+    "id": "elev-kesper",
+    "split": "train",
+    "question": "How tall is Mount Kesper?",
+    "groundingContext": "Mount Kesper is part of the northern range. Mount Kesper rises to 4,120 meters above sea level.",
+    "referenceAnswer": "Mount Kesper is 4,120 meters tall. [context]"
+  },
+  {
+    "id": "elev-cedar",
+    "split": "train",
+    "question": "What is the elevation of Cedar Peak?",
+    "groundingContext": "Cedar Peak overlooks the valley. Cedar Peak has an elevation of 2,890 meters.",
+    "referenceAnswer": "Cedar Peak's elevation is 2,890 meters. [context]"
+  },
+  {
+    "id": "elev-granite",
+    "split": "validation",
+    "question": "How high is Granite Ridge?",
+    "groundingContext": "Granite Ridge marks the eastern boundary. Granite Ridge stands 3,400 meters high above the plain.",
+    "referenceAnswer": "Granite Ridge is 3,400 meters high. [context]"
+  }
+]

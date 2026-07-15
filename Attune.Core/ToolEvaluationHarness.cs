@@ -33,14 +33,29 @@ public sealed record ToolCandidateReport(
 }
 
 #pragma warning disable AIEVAL001 // ToolCallAccuracyEvaluator / TaskAdherenceEvaluator are Experimental.
-public sealed class ToolEvaluationHarness(IChatClient systemClient, IChatClient judgeClient, ToolRegistry registry)
+public sealed class ToolEvaluationHarness
 {
     private readonly CompositeEvaluator _evaluator = new(
         new ExpectedToolEvaluator(),
         new ToolCallAccuracyEvaluator(),
         new TaskAdherenceEvaluator());
 
-    private readonly ChatConfiguration _judgeConfiguration = new(judgeClient);
+    private readonly SystemClientPool _systemClients;
+    private readonly ChatConfiguration _judgeConfiguration;
+    private readonly ToolRegistry _registry;
+
+    public ToolEvaluationHarness(SystemClientPool systemClients, IChatClient judgeClient, ToolRegistry registry)
+    {
+        _systemClients = systemClients;
+        _judgeConfiguration = new ChatConfiguration(judgeClient);
+        _registry = registry;
+    }
+
+    // Convenience for the single-deployment path: no model search, always the one client.
+    public ToolEvaluationHarness(IChatClient systemClient, IChatClient judgeClient, ToolRegistry registry)
+        : this(SystemClientPool.Single(systemClient), judgeClient, registry)
+    {
+    }
 
     public async Task<ToolCandidateReport> EvaluateAsync(
         int iteration,
@@ -48,8 +63,9 @@ public sealed class ToolEvaluationHarness(IChatClient systemClient, IChatClient 
         IReadOnlyList<ToolScenarioExample> examples,
         CancellationToken cancellationToken = default)
     {
-        IReadOnlyList<AITool> tools = registry.BuildTools(overlay);
+        IReadOnlyList<AITool> tools = _registry.BuildTools(overlay);
         ChatToolMode mode = ToolRegistry.ResolveToolMode(overlay.ToolChoice);
+        IChatClient systemClient = _systemClients.Get(overlay.Model);
 
         List<ToolExampleRun> runs = [];
 
@@ -70,7 +86,11 @@ public sealed class ToolEvaluationHarness(IChatClient systemClient, IChatClient 
                     new ExpectedToolContext(example.ExpectedTool),
                     new ToolCallAccuracyEvaluatorContext(tools),
                     new TaskAdherenceEvaluatorContext(tools),
-                    new RuntimeEvaluationContext(stopwatch.ElapsedMilliseconds)
+                    new RuntimeEvaluationContext(
+                        stopwatch.ElapsedMilliseconds,
+                        response.Usage?.InputTokenCount,
+                        response.Usage?.OutputTokenCount,
+                        response.Usage?.TotalTokenCount)
                 ],
                 cancellationToken);
 

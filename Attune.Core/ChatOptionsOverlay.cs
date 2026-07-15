@@ -4,11 +4,17 @@ using Microsoft.Extensions.AI;
 
 namespace Attune.Core;
 
+// A reusable, named instruction fragment (Foundry "Agent Skills" shape). Description is the
+// activation cue (kept FIXED when a skill body is optimized); Body is the refinable text.
+public sealed record Skill(string Name, string Description, string Body);
+
 public sealed record ChatOptionsOverlay(
     string? Instructions = null,
     Dictionary<string, string>? ToolDescriptions = null,
     string[]? EnabledTools = null,
-    string? ToolChoice = null)
+    string? ToolChoice = null,
+    string? Model = null,
+    Skill[]? Skills = null)
 {
     public static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
