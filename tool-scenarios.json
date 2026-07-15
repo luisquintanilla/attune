@@ -1,22 +1,62 @@
 [
   {
     "id": "population-metroville",
+    "split": "train",
     "question": "How many people live in Metroville?",
     "expectedTool": "lookup_population"
   },
   {
-    "id": "distance-convert",
+    "id": "residents-lakeside",
+    "split": "train",
+    "question": "How many residents does Lakeside have?",
+    "expectedTool": "lookup_population"
+  },
+  {
+    "id": "distance-km-miles",
+    "split": "train",
     "question": "Convert 10 kilometers to miles.",
     "expectedTool": "convert_distance"
   },
   {
+    "id": "distance-miles-km",
+    "split": "train",
+    "question": "Change 5 miles into kilometers.",
+    "expectedTool": "convert_distance"
+  },
+  {
     "id": "timezone-aurora",
+    "split": "train",
     "question": "What time zone is Port Aurora in?",
     "expectedTool": "get_timezone"
   },
   {
-    "id": "population-lakeside",
-    "question": "What is the population of Lakeside?",
+    "id": "timezone-metroville",
+    "split": "train",
+    "question": "Which time zone does Metroville use?",
+    "expectedTool": "get_timezone"
+  },
+  {
+    "id": "population-aurora",
+    "split": "validation",
+    "question": "What is the population of Port Aurora?",
+    "expectedTool": "lookup_population"
+  },
+  {
+    "id": "distance-km-miles-2",
+    "split": "validation",
+    "question": "How many miles is 42 kilometers?",
+    "expectedTool": "convert_distance"
+  },
+  {
+    "id": "timezone-lakeside",
+    "split": "validation",
+    "question": "What is the time zone of Lakeside?",
+    "expectedTool": "get_timezone"
+  },
+  {
+    "id": "residents-metroville",
+    "split": "validation",
+    "question": "What is the number of inhabitants of Metroville?",
     "expectedTool": "lookup_population"
   }
 ]

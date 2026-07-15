@@ -1,26 +1,86 @@
 [
   {
     "id": "lighthouse-lens",
+    "split": "train",
     "question": "What made Augustin Fresnel's lighthouse lens useful for navigation?",
     "groundingContext": "Augustin Fresnel developed a lighthouse lens made from concentric glass prisms. The design concentrated light into a stronger beam while using less glass than a thick conventional lens. This helped ships see lighthouse signals from farther away.",
     "referenceAnswer": "Fresnel's concentric-prism lens concentrated light into a stronger beam with less glass, letting ships see lighthouse signals from farther away. [context]"
   },
   {
     "id": "seed-vault",
+    "split": "train",
     "question": "Why is the Svalbard Global Seed Vault kept cold and remote?",
     "groundingContext": "The Svalbard Global Seed Vault stores duplicate seed samples from gene banks around the world. Its Arctic location and permafrost help keep the seeds frozen even if mechanical cooling fails. The remote site also reduces the risk of damage from many human-made hazards.",
     "referenceAnswer": "It is cold and remote so duplicate seed samples stay frozen, aided by Arctic permafrost, and face less risk from many human-made hazards. [context]"
   },
   {
     "id": "roman-concrete",
+    "split": "train",
     "question": "What property helped some ancient Roman concrete last in marine environments?",
     "groundingContext": "Some ancient Roman marine concrete used volcanic ash mixed with lime and seawater. Minerals formed within the concrete over time, helping fill cracks and strengthen the material when exposed to seawater.",
     "referenceAnswer": "Volcanic ash, lime, and seawater formed minerals over time that filled cracks and strengthened the concrete in seawater. [context]"
   },
   {
     "id": "pollination",
+    "split": "train",
     "question": "How do bees help many flowering plants reproduce?",
     "groundingContext": "When bees visit flowers to collect nectar and pollen, pollen grains can stick to their bodies. As bees move between flowers, some pollen is transferred to other blossoms. This transfer can fertilize the plants and allow seeds or fruit to develop.",
     "referenceAnswer": "Bees move pollen between flowers while collecting nectar and pollen, which can fertilize plants so seeds or fruit develop. [context]"
+  },
+  {
+    "id": "tardigrade-cryptobiosis",
+    "split": "train",
+    "question": "How can tardigrades survive extreme conditions such as drying out?",
+    "groundingContext": "Tardigrades can enter a dormant state called cryptobiosis. In this state they lose most of their body water and their metabolism nearly stops. This suspended state lets them endure extreme drying, cold, and other harsh conditions until water returns.",
+    "referenceAnswer": "They enter cryptobiosis, losing most body water and nearly stopping their metabolism, which lets them endure extreme drying and cold until water returns. [context]"
+  },
+  {
+    "id": "aqueduct-gradient",
+    "split": "train",
+    "question": "How did Roman aqueducts move water across long distances?",
+    "groundingContext": "Roman aqueducts carried water along channels built with a slight, steady downhill gradient. Gravity pulled the water along this gentle slope, moving it from distant sources toward cities without pumps.",
+    "referenceAnswer": "They used a slight steady downhill gradient so gravity pulled the water along the gentle slope from distant sources to cities without pumps. [context]"
+  },
+  {
+    "id": "solar-sail-speed",
+    "split": "train",
+    "question": "How fast can the described solar sail ultimately travel?",
+    "groundingContext": "A solar sail is a large, thin, reflective sheet. Sunlight striking the sail transfers a small amount of momentum from photons, producing a gentle continuous push that can slowly accelerate a spacecraft over time.",
+    "referenceAnswer": "The context does not state the solar sail's top speed; it only says photon pressure gives a gentle continuous push that slowly accelerates the spacecraft. [context]"
+  },
+  {
+    "id": "coral-reef-age",
+    "split": "train",
+    "question": "How old is the coral reef described in the context?",
+    "groundingContext": "A coral reef is built from the hard skeletons of many small coral animals. The reef structure provides shelter and feeding grounds for a wide variety of fish and other marine life.",
+    "referenceAnswer": "The context does not state the reef's age; it only describes that the reef is built from coral skeletons and shelters marine life. [context]"
+  },
+  {
+    "id": "mycorrhizae",
+    "split": "validation",
+    "question": "How do mycorrhizal fungi benefit the plants they grow with?",
+    "groundingContext": "Mycorrhizal fungi grow in partnership with plant roots. The fungi extend thin threads into the soil that gather water and nutrients such as phosphorus, and they pass some of these to the plant. In return, the plant supplies the fungi with sugars it makes through photosynthesis.",
+    "referenceAnswer": "The fungal threads gather water and nutrients like phosphorus from the soil and pass them to the plant, which supplies the fungi with sugars in return. [context]"
+  },
+  {
+    "id": "sourdough",
+    "split": "validation",
+    "question": "What makes sourdough bread rise and taste tangy?",
+    "groundingContext": "Sourdough starter contains wild yeast and lactic acid bacteria. As they ferment the dough, the yeast produces carbon dioxide gas that makes the bread rise, while the bacteria produce acids that give sourdough its tangy flavor.",
+    "referenceAnswer": "Wild yeast produces carbon dioxide that makes it rise, and lactic acid bacteria produce acids that give the tangy flavor. [context]"
+  },
+  {
+    "id": "ice-cores",
+    "split": "validation",
+    "question": "Why are ice cores useful for studying the past atmosphere?",
+    "groundingContext": "As snow builds up and compresses into glacial ice, it traps tiny bubbles of air. These trapped bubbles hold samples of the atmosphere from the time the ice formed, so scientists can study past air composition by analyzing them.",
+    "referenceAnswer": "They trap tiny bubbles of ancient air as snow compresses into ice, preserving samples of the past atmosphere that scientists can analyze. [context]"
+  },
+  {
+    "id": "foghorn-loudness",
+    "split": "validation",
+    "question": "How loud is the lighthouse foghorn described in the context?",
+    "groundingContext": "A lighthouse foghorn sounds a loud, low blast to warn ships when fog or darkness makes the light hard to see. The sound reaches vessels that cannot yet see the lighthouse beam.",
+    "referenceAnswer": "The context does not state the foghorn's loudness in any measurement; it only says it makes a loud low blast to warn ships in fog or darkness. [context]"
   }
 ]

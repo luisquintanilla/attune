@@ -12,20 +12,20 @@ public static class Artifacts
         var builder = new StringBuilder();
         builder.AppendLine("# Attune Scoreboard");
         builder.AppendLine();
-        builder.AppendLine("## Candidate summary");
+        builder.AppendLine("## Candidate summary (training)");
         builder.AppendLine();
-        builder.AppendLine("| Iteration | Score | F1 | Groundedness | Citation rate | Avg latency ms |");
-        builder.AppendLine("|---:|---:|---:|---:|---:|---:|");
+        builder.AppendLine("| Iteration | Score | Equivalence | F1 | Groundedness | Citation rate | Avg latency ms |");
+        builder.AppendLine("|---:|---:|---:|---:|---:|---:|---:|");
         foreach (CandidateReport report in result.History)
         {
-            builder.AppendLine(CultureInfo.InvariantCulture, $"| {report.Iteration} | {report.Score:0.000} | {report.AverageF1:0.000} | {report.AverageGroundedness:0.000} | {report.CitationRate:0.000} | {report.AverageLatencyMs:0} |");
+            builder.AppendLine(CultureInfo.InvariantCulture, $"| {report.Iteration} | {report.Score:0.000} | {report.AverageEquivalence:0.000} | {report.AverageF1:0.000} | {report.AverageGroundedness:0.000} | {report.CitationRate:0.000} | {report.AverageLatencyMs:0} |");
         }
 
         builder.AppendLine();
-        builder.AppendLine("## Before / after");
+        builder.AppendLine("## Before / after (held-out validation)");
         builder.AppendLine();
-        AppendDetails(builder, "Baseline", result.Baseline);
-        AppendDetails(builder, "Optimized", result.Best);
+        AppendDetails(builder, "Baseline (validation)", result.ValidationBaseline);
+        AppendDetails(builder, "Optimized (validation)", result.ValidationBest);
 
         await File.WriteAllTextAsync(path, builder.ToString(), cancellationToken);
     }
@@ -36,12 +36,12 @@ public static class Artifacts
         builder.AppendLine();
         builder.AppendLine($"Instruction: `{Escape(report.Overlay.Instructions ?? string.Empty)}`");
         builder.AppendLine();
-        builder.AppendLine("| Example | Score | F1 | Groundedness | Cited | Latency ms | Answer |");
-        builder.AppendLine("|---|---:|---:|---:|---:|---:|---|");
+        builder.AppendLine("| Example | Score | Equivalence | F1 | Groundedness | Cited | Latency ms | Answer |");
+        builder.AppendLine("|---|---:|---:|---:|---:|---:|---:|---|");
         foreach (ExampleRun run in report.Examples)
         {
             builder.AppendLine(CultureInfo.InvariantCulture,
-                $"| {run.Example.Id} | {run.Score:0.000} | {CandidateReport.NumericMetric(run, F1Evaluator.F1MetricName):0.000} | {CandidateReport.NumericMetric(run, GroundednessEvaluator.GroundednessMetricName):0.000} | {CandidateReport.BoolMetric(run, ConsoleSignalsEvaluator.CitationMetricName)} | {run.LatencyMilliseconds} | {Escape(run.Answer)} |");
+                $"| {run.Example.Id} | {run.Score:0.000} | {CandidateReport.NumericMetric(run, EquivalenceEvaluator.EquivalenceMetricName):0.000} | {CandidateReport.NumericMetric(run, F1Evaluator.F1MetricName):0.000} | {CandidateReport.NumericMetric(run, GroundednessEvaluator.GroundednessMetricName):0.000} | {CandidateReport.BoolMetric(run, ConsoleSignalsEvaluator.CitationMetricName)} | {run.LatencyMilliseconds} | {Escape(run.Answer)} |");
         }
         builder.AppendLine();
     }
@@ -53,7 +53,7 @@ public static class Artifacts
         var builder = new StringBuilder();
         builder.AppendLine("# Attune Tool Scoreboard");
         builder.AppendLine();
-        builder.AppendLine("## Candidate summary");
+        builder.AppendLine("## Candidate summary (training)");
         builder.AppendLine();
         builder.AppendLine("| Iteration | Score | Expected tool rate | Tool call accuracy | Task adherence | Avg latency ms |");
         builder.AppendLine("|---:|---:|---:|---:|---:|---:|");
@@ -63,10 +63,10 @@ public static class Artifacts
         }
 
         builder.AppendLine();
-        builder.AppendLine("## Before / after");
+        builder.AppendLine("## Before / after (held-out validation)");
         builder.AppendLine();
-        AppendToolDetails(builder, "Baseline", result.Baseline);
-        AppendToolDetails(builder, "Optimized", result.Best);
+        AppendToolDetails(builder, "Baseline (validation)", result.ValidationBaseline);
+        AppendToolDetails(builder, "Optimized (validation)", result.ValidationBest);
 
         await File.WriteAllTextAsync(path, builder.ToString(), cancellationToken);
     }

@@ -7,7 +7,9 @@ namespace Attune.Core;
 public sealed record ToolOptimizationResult(
     ToolCandidateReport Baseline,
     ToolCandidateReport Best,
-    IReadOnlyList<ToolCandidateReport> History);
+    IReadOnlyList<ToolCandidateReport> History,
+    ToolCandidateReport ValidationBaseline,
+    ToolCandidateReport ValidationBest);
 
 public sealed class ToolReflectiveOptimizer(
     ToolEvaluationHarness harness,
@@ -16,39 +18,48 @@ public sealed class ToolReflectiveOptimizer(
     string fixedInstruction)
 {
     public async Task<ToolOptimizationResult> OptimizeAsync(
-        IReadOnlyList<ToolScenarioExample> examples,
+        IReadOnlyList<ToolScenarioExample> trainExamples,
+        IReadOnlyList<ToolScenarioExample> validationExamples,
         int iterations = 6,
         CancellationToken cancellationToken = default)
     {
         // Baseline: all tools exposed, vague default descriptions, auto tool-choice, fixed instruction.
-        ChatOptionsOverlay current = new(
+        ChatOptionsOverlay baselineOverlay = new(
             Instructions: fixedInstruction,
             ToolDescriptions: null,
             EnabledTools: [.. registry.AllToolNames],
             ToolChoice: "auto");
 
-        ToolCandidateReport baseline = await harness.EvaluateAsync(0, current, examples, cancellationToken);
+        ChatOptionsOverlay current = baselineOverlay;
+        ToolCandidateReport baseline = await harness.EvaluateAsync(0, current, trainExamples, cancellationToken);
         ToolCandidateReport best = baseline;
         List<ToolCandidateReport> history = [baseline];
 
-        ToolEvaluationHarness.PrintCandidate("tool baseline", baseline);
+        ToolEvaluationHarness.PrintCandidate("tool baseline (train)", baseline);
 
         for (int iteration = 1; iteration <= iterations; iteration++)
         {
             Dictionary<string, string> improved = await ProposeDescriptionsAsync(best, iteration, cancellationToken);
             ChatOptionsOverlay candidate = current with { ToolDescriptions = improved };
-            ToolCandidateReport report = await harness.EvaluateAsync(iteration, candidate, examples, cancellationToken);
+            ToolCandidateReport report = await harness.EvaluateAsync(iteration, candidate, trainExamples, cancellationToken);
             history.Add(report);
-            ToolEvaluationHarness.PrintCandidate($"tool candidate {iteration}", report);
+            ToolEvaluationHarness.PrintCandidate($"tool candidate {iteration} (train)", report);
 
-            if (report.Score >= best.Score)
+            // Strict improvement: keep the earliest winner on ties to avoid churn from judge noise.
+            if (report.Score > best.Score)
             {
                 best = report;
                 current = candidate;
             }
         }
 
-        return new ToolOptimizationResult(baseline, best, history);
+        // Held-out validation on tool scenarios the optimizer never saw.
+        ToolCandidateReport validationBaseline = await harness.EvaluateAsync(0, baselineOverlay, validationExamples, cancellationToken);
+        ToolCandidateReport validationBest = await harness.EvaluateAsync(best.Iteration, best.Overlay, validationExamples, cancellationToken);
+        ToolEvaluationHarness.PrintCandidate("tool baseline (validation)", validationBaseline);
+        ToolEvaluationHarness.PrintCandidate("tool best (validation)", validationBest);
+
+        return new ToolOptimizationResult(baseline, best, history, validationBaseline, validationBest);
     }
 
     private async Task<Dictionary<string, string>> ProposeDescriptionsAsync(

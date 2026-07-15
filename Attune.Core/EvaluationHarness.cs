@@ -21,6 +21,7 @@ public sealed record CandidateReport(
     double Score)
 {
     public double AverageF1 => AverageNumeric(F1Evaluator.F1MetricName);
+    public double AverageEquivalence => AverageNumeric(EquivalenceEvaluator.EquivalenceMetricName);
     public double AverageGroundedness => AverageNumeric(GroundednessEvaluator.GroundednessMetricName);
     public double CitationRate => Examples.Count == 0 ? 0 : Examples.Average(e => BoolMetric(e, ConsoleSignalsEvaluator.CitationMetricName) ? 1.0 : 0.0);
     public double AverageLatencyMs => AverageNumeric(ConsoleSignalsEvaluator.LatencyMetricName);
@@ -38,6 +39,7 @@ public sealed class EvaluationHarness(IChatClient systemClient, IChatClient judg
 {
     private readonly CompositeEvaluator _evaluator = new(
         new F1Evaluator(),
+        new EquivalenceEvaluator(),
         new ConsoleSignalsEvaluator(),
         new GroundednessEvaluator());
 
@@ -64,6 +66,7 @@ public sealed class EvaluationHarness(IChatClient systemClient, IChatClient judg
                 _judgeConfiguration,
                 [
                     new F1EvaluatorContext(example.ReferenceAnswer),
+                    new EquivalenceEvaluatorContext(example.ReferenceAnswer),
                     new GroundednessEvaluatorContext(example.GroundingContext),
                     new RuntimeEvaluationContext(stopwatch.ElapsedMilliseconds)
                 ],
@@ -86,16 +89,28 @@ public sealed class EvaluationHarness(IChatClient systemClient, IChatClient judg
         {{example.Question}}
         """)];
 
+    // Quality is driven by Equivalence (answer vs reference, discriminating) + F1 + required citation + latency.
+    // Groundedness is demoted to a hallucination GUARDRAIL: it is ~5.0 on easy grounded items (no penalty) and
+    // only subtracts when an answer drifts off the supplied context (e.g. the "context lacks the answer" items).
     public static double Score(EvaluationResult result)
     {
         double f1 = result.TryGet(F1Evaluator.F1MetricName, out NumericMetric? f1Metric) && f1Metric.Value is { } f1Value ? Clamp(f1Value, 0, 1) : 0;
-        double groundednessRaw = result.TryGet(GroundednessEvaluator.GroundednessMetricName, out NumericMetric? groundedMetric) && groundedMetric.Value is { } groundedValue ? groundedValue : 0;
-        double groundedness = Clamp((groundednessRaw - 1.0) / 4.0, 0, 1);
+        double equivalence = Likert01(result, EquivalenceEvaluator.EquivalenceMetricName);
         double citation = result.TryGet(ConsoleSignalsEvaluator.CitationMetricName, out BooleanMetric? citationMetric) && citationMetric.Value == true ? 1 : 0;
         double latencyRaw = result.TryGet(ConsoleSignalsEvaluator.LatencyMetricName, out NumericMetric? latencyMetric) && latencyMetric.Value is { } latencyValue ? latencyValue : 30_000;
         double latency = Clamp(1.0 - (latencyRaw / 30_000.0), 0, 1);
+        double groundedness = Likert01(result, GroundednessEvaluator.GroundednessMetricName);
 
-        return (0.35 * f1) + (0.35 * groundedness) + (0.20 * citation) + (0.10 * latency);
+        double baseScore = (0.45 * equivalence) + (0.25 * f1) + (0.20 * citation) + (0.10 * latency);
+        double groundednessPenalty = 0.25 * Math.Max(0, 0.75 - groundedness); // bites only below ~4/5 groundedness
+        return Clamp(baseScore - groundednessPenalty, 0, 1);
+    }
+
+    // Normalizes a 1..5 Likert judge metric to 0..1; missing/zero maps to 0.
+    private static double Likert01(EvaluationResult result, string metricName)
+    {
+        double raw = result.TryGet(metricName, out NumericMetric? metric) && metric.Value is { } value ? value : 0;
+        return raw <= 0 ? 0 : Clamp((raw - 1.0) / 4.0, 0, 1);
     }
 
     public static string MetricReasons(EvaluationResult result)

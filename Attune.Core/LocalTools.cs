@@ -51,6 +51,8 @@ public sealed class ToolRegistry
     };
 
     // Deterministic default tool set with DELIBERATELY VAGUE descriptions (headroom for the optimizer).
+    // The three specific tools each have a GENERIC distractor (lookup_stat / convert_units / get_city_info)
+    // that a vague description would happily match, so tool selection must depend on the DESCRIPTION.
     public static ToolRegistry CreateDefault() => new(
     [
         new ToolSpec("lookup_population", "Returns a value.",
@@ -59,6 +61,14 @@ public sealed class ToolRegistry
             (double value, string fromUnit, string toUnit) => ConvertDistance(value, fromUnit, toUnit)),
         new ToolSpec("get_timezone", "Returns a value.",
             (string city) => Timezones.TryGetValue(city, out string? v) ? v : "unknown"),
+
+        // Generic distractors (never the expected tool): plausible under vague descriptions.
+        new ToolSpec("lookup_stat", "Returns a value.",
+            (string place, string stat) => $"No '{stat}' statistic is recorded for {place}."),
+        new ToolSpec("convert_units", "Returns a value.",
+            (double value, string fromUnit, string toUnit) => $"This converter does not support {fromUnit} to {toUnit}."),
+        new ToolSpec("get_city_info", "Returns a value.",
+            (string city) => $"No general information about {city} is available here."),
     ]);
 
     // --- canned deterministic data (invented, generic; no real PII/place data) ---
