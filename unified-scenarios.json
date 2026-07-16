@@ -1,0 +1,84 @@
+[
+  {
+    "id": "elev-kesper",
+    "split": "train",
+    "question": "How tall is Mount Kesper?",
+    "groundingContext": "Mount Kesper is part of the northern range. Mount Kesper rises to 4,120 meters above sea level.",
+    "referenceAnswer": "Mount Kesper is 4,120 meters tall. [context]",
+    "expectedSkill": "elevation-summary"
+  },
+  {
+    "id": "elev-aspen",
+    "split": "train",
+    "question": "What is the elevation of Aspen Peak?",
+    "groundingContext": "Aspen Peak overlooks the western valley. Aspen Peak has an elevation of 2,890 meters.",
+    "referenceAnswer": "Aspen Peak's elevation is 2,890 meters. [context]",
+    "expectedSkill": "elevation-summary"
+  },
+  {
+    "id": "elev-granite",
+    "split": "validation",
+    "question": "How high is Granite Ridge?",
+    "groundingContext": "Granite Ridge marks the eastern boundary. Granite Ridge stands 3,400 meters high above the plain.",
+    "referenceAnswer": "Granite Ridge is 3,400 meters high. [context]",
+    "expectedSkill": "elevation-summary"
+  },
+  {
+    "id": "river-willow",
+    "split": "train",
+    "question": "How long is the Willow River?",
+    "groundingContext": "The Willow River flows from the northern hills to the coast. The Willow River runs 620 kilometers along its full course.",
+    "referenceAnswer": "The Willow River is 620 kilometers long. [context]"
+  },
+  {
+    "id": "river-marsh",
+    "split": "train",
+    "question": "What is the length of the Marsh River?",
+    "groundingContext": "The Marsh River winds through the lowlands. The Marsh River stretches 310 kilometers across the region.",
+    "referenceAnswer": "The Marsh River is 310 kilometers long. [context]"
+  },
+  {
+    "id": "river-stone",
+    "split": "train",
+    "question": "How long is the Stone River?",
+    "groundingContext": "The Stone River winds through the eastern forest and is a popular route for kayakers and anglers.",
+    "referenceAnswer": "The context does not state the length of the Stone River. [context]"
+  },
+  {
+    "id": "river-blue",
+    "split": "validation",
+    "question": "How long is the Blue River?",
+    "groundingContext": "The Blue River begins in the highlands. The Blue River runs 450 kilometers before joining the sea.",
+    "referenceAnswer": "The Blue River is 450 kilometers long. [context]"
+  },
+  {
+    "id": "population-metroville",
+    "split": "train",
+    "question": "How many people live in Metroville?",
+    "expectedTool": "lookup_population"
+  },
+  {
+    "id": "timezone-aurora",
+    "split": "train",
+    "question": "What time zone is Port Aurora in?",
+    "expectedTool": "get_timezone"
+  },
+  {
+    "id": "distance-km-miles",
+    "split": "train",
+    "question": "Convert 10 kilometers to miles.",
+    "expectedTool": "convert_distance"
+  },
+  {
+    "id": "population-aurora",
+    "split": "validation",
+    "question": "What is the population of Port Aurora?",
+    "expectedTool": "lookup_population"
+  },
+  {
+    "id": "timezone-lakeside",
+    "split": "validation",
+    "question": "What is the time zone of Lakeside?",
+    "expectedTool": "get_timezone"
+  }
+]

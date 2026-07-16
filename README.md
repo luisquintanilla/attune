@@ -31,18 +31,18 @@ Authentication uses `DefaultAzureCredential`, so run `az login` first if needed.
 
 ## Run
 
-The full two-stage pipeline is a standalone file-based app under [`samples/`](samples/README.md):
+The unified all-in-one optimizer is a LIVE sample (needs Azure OpenAI) under [`samples/`](samples/README.md):
 
 ```bash
 dotnet build Attune.Core/Attune.Core.csproj
-dotnet run samples/07-full-pipeline.cs
+dotnet run samples/12-full-optimization.cs
 ```
 
-Run it from the repository root: it reads `scenarios.json` / `tool-scenarios.json` and writes local artifacts such as `optimized.json`, `optimized-tools.json`, `scoreboard.md`, and `scoreboard-tools.md`. These files are ignored by git.
+Run it from the repository root: it optimizes instructions, tool descriptions, and skills together over one dataset with one multi-objective rubric, then runs a separate model sweep and writes one `optimized.json` plus one `scoreboard.md`. These files are ignored by git.
 
 ## Samples
 
-The [`samples/`](samples/README.md) directory holds focused, standalone .NET 10 file-based apps — four **offline** (no Azure) samples and seven **live** ones — each showcasing one feature, from the overlay artifact through the four optimization targets, the full pipeline, and a Foundry `.agent_configs/` export. See [`samples/README.md`](samples/README.md) for the index and run commands.
+The [`samples/`](samples/README.md) directory holds focused, standalone .NET 10 file-based apps — four **offline** (no Azure) samples and seven **live** ones — each showcasing one feature, from the overlay artifact through the four optimization targets, unified optimization, and a Foundry `.agent_configs/` export. See [`samples/README.md`](samples/README.md) for the index and run commands.
 
 ## Optimization targets
 
@@ -64,7 +64,18 @@ Every target **optimizes on a training split and reports on a held-out validatio
 3. **Model selection** holds the instruction/tools/skills fixed and evaluates the same scenarios across several model deployments, choosing the winner by a tunable objective `quality − λ·normalizedTokens`. Cost is measured in **tokens** (a cost proxy — no dollars); the full quality-vs-tokens table is printed so you can apply your own token→$ mapping.
 4. **Skill optimization** treats reusable, named instruction fragments ("skills") as a target. It **improves** a pre-authored skill's *body* (its description stays fixed) and **discovers** brand-new skills for recurring failures no skill covered, deduping and capping the skill count to guard against runaway prompt growth. Skills apply by **progressive disclosure**: the model always sees the skill catalog (name + description), but a skill's full body is injected only when the task matches its description.
 
-The end-to-end `07-full-pipeline.cs` runs the instruction + tool targets. If `tool-scenarios.json` is present, the run continues into tool optimization; remove or rename it to run instructions only. Model selection and skills are demonstrated by samples 09 and 10. Sample 11 (`11-foundry-config-export.cs`, offline) projects one overlay into Foundry's `.agent_configs/<agent>/` layout (`metadata.yaml` + `instructions.md` + `tools.json` + `skills/<name>/SKILL.md`), making the mapping in the table above concrete.
+Sample 12 (`samples/12-full-optimization.cs`) runs a unified all-in-one optimization (mini-GEPA): instructions, tool descriptions, and skills are optimized together over one dataset with one multi-objective rubric, then model selection runs as a separate sweep. It writes one `optimized.json` and one `scoreboard.md`. Samples 09 and 10 still demonstrate standalone model selection and skills. Sample 11 (`11-foundry-config-export.cs`, offline) projects one overlay into Foundry's `.agent_configs/<agent>/` layout (`metadata.yaml` + `instructions.md` + `tools.json` + `skills/<name>/SKILL.md`), making the mapping in the table above concrete.
+
+### Unified optimization (mini-GEPA)
+
+Attune can also optimize everything at once instead of running four standalone targets. The unified loop follows the convergent pattern from GEPA and Foundry: **one dataset + one end-to-end multi-objective rubric**, not per-target datasets or rubrics. Per-target richness comes from trace-derived objective sub-scores and textual feedback.
+
+A candidate is the whole `ChatOptionsOverlay`: instructions, per-tool descriptions, and per-skill bodies are named components. The loop selects a component, reflects on failing traces to mutate it, accepts changes when the composite score improves, and keeps a small Pareto population for diversity. Model selection stays outside as a separate sweep ranked by composite score + token cost, because models cannot be reflectively mutated.
+
+The design anchor is `IChatClient` as the vehicle. The system-under-test, reflector, and judge are all `IChatClient`; the trace is the `ChatResponse` (`FunctionCallContent`, `UsageDetails`); runtime consumption is a plain `IChatClient` plus `overlay.ToChatOptions()`. Attune adopts GEPA's technique, not a new agent framework.
+
+Mapping note: GEPA candidate `dict[str,str]` ↔ Attune `ChatOptionsOverlay`; GEPA one train/val set + scalar metric + per-component textual feedback ↔ Attune one unified dataset + composite rubric + per-objective sub-scores; Foundry one JSONL dataset + one evaluator suite + whole-config candidates in a single run.
+
 
 ## Scoring
 

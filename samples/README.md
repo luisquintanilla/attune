@@ -8,8 +8,8 @@ root**:
 dotnet run samples/01-overlay-roundtrip.cs
 ```
 
-Samples 01–03 are **offline** and need no cloud access. Samples 04–10 are **live** and
-call Azure OpenAI. Sample 11 is **offline** as well.
+Samples 01–03 are **offline** and need no cloud access. Samples 04–10 and 12 are
+**live** and call Azure OpenAI. Sample 11 is **offline** as well.
 
 | # | Sample | What it shows | Needs Azure? |
 | --- | --- | --- | :---: |
@@ -19,13 +19,13 @@ call Azure OpenAI. Sample 11 is **offline** as well.
 | 04 | `04-instruction-optimization.cs` | Target 1: reflectively optimize the system instruction, reporting on a held-out validation split | Yes |
 | 05 | `05-tool-optimization.cs` | Target 2: optimize tool descriptions against generic distractor tools | Yes |
 | 06 | `06-apply-optimized-overlay.cs` | Load a saved overlay and apply it to a fresh function-invoking client for a grounded, tool-using answer | Yes |
-| 07 | `07-full-pipeline.cs` | The end-to-end instruction + tool pipeline (the former root `run.cs`) | Yes |
 | 08 | `08-otel-observability.cs` | Wrap a client with the built-in `UseOpenTelemetry()` middleware (`EnableSensitiveData`) + a console exporter to capture the trace and the chat-history trajectory of a tool-using call | Yes |
 | 09 | `09-model-selection.cs` | Target 3: evaluate the same task across several model deployments and pick the best quality-to-cost option (cost = tokens) | Yes |
 | 10 | `10-skill-optimization.cs` | Target 4: optimize reusable **skills** — improve a weak skill body and **discover** a brand-new skill — with progressive-disclosure activation | Yes |
 | 11 | `11-foundry-config-export.cs` | Project one overlay (all four targets) into Foundry's `.agent_configs/<agent>/` layout — `metadata.yaml` + `instructions.md` + `tools.json` + `skills/<name>/SKILL.md` | No |
+| 12 | `12-full-optimization.cs` | Unified all-in-one optimization (mini-GEPA): optimizes instructions + tool descriptions + skills together over ONE dataset with ONE multi-objective rubric, then a separate model sweep — writing ONE `optimized.json` + ONE `scoreboard.md`. LIVE (needs Azure OpenAI); run from repo root: `dotnet run samples/12-full-optimization.cs` | Yes |
 
-## Prerequisites for the live samples (04–10)
+## Prerequisites for the live samples (04–10, 12)
 
 - **.NET 10 SDK**
 - **`az login`** — authentication uses `DefaultAzureCredential`
@@ -37,11 +37,11 @@ dotnet user-secrets set AzureOpenAI:SystemDeployment "<chat-deployment>" --id At
 dotnet user-secrets set AzureOpenAI:JudgeDeployment "<judge-deployment>" --id Attune.Local.Spike
 ```
 
-Samples 04–06 use tiny inline datasets and clean up any temp files they write. Sample 07
-reads the repository datasets (`scenarios.json` / `tool-scenarios.json`) and writes the
-git-ignored `optimized*.json` / `scoreboard*.md` artifacts, so run it from the repository
-root. Sample 08 makes a single tool-using call and writes nothing; it additionally pulls the
-`OpenTelemetry` + `OpenTelemetry.Exporter.Console` packages to print spans to the console.
+Samples 04–06 use tiny inline datasets and clean up any temp files they write. Sample 08
+makes a single tool-using call and writes nothing; it additionally pulls the `OpenTelemetry` +
+`OpenTelemetry.Exporter.Console` packages to print spans to the console. Sample 12 reads the
+repository unified dataset and writes the git-ignored `optimized.json` / `scoreboard.md`
+artifacts, so run it from the repository root.
 
 Sample 09 searches a **model space**: set an optional comma-separated `AzureOpenAI:SystemDeployments`
 secret (otherwise it falls back to the single `SystemDeployment` and has nothing to compare):
