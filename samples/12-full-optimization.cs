@@ -20,7 +20,9 @@
 // The unified dataset (unified-scenarios.json) exercises all four objectives at once:
 //   answer quality  - grounded elevation + river questions (F1 + equivalence + citation, minus a
 //                     groundedness hallucination penalty),
-//   tool selection  - context-free population/timezone/distance questions (right function called?),
+//   tool selection  - context-free questions: population/timezone/distance (right function called?)
+//                     PLUS BFCL-style irrelevance lures (expectedTool="none") where no enabled tool
+//                     applies and the win is to ABSTAIN - so the tool DESCRIPTIONS carry the signal,
 //   skill activation- elevation questions carry expectedSkill=elevation-summary (did it fire?),
 //   tokens          - the cost proxy (fewer is better), always applicable.
 // The baseline seeds ONE skill (elevation-summary) with a weak body; the river questions are
@@ -52,7 +54,9 @@ using var pool = new SystemClientPool(
     settings.SystemDeployment);
 
 // Progressive-disclosure activation is deterministic (token overlap vs. each skill's description),
-// so it stays offline-reproducible. The registry supplies the three real tools + three distractors.
+// so it stays offline-reproducible. The registry supplies three real tools + three distractors; the
+// seed enables ALL SIX so tool selection must disambiguate by description - including abstaining on
+// the irrelevance lures, where every enabled tool is a tempting-but-wrong option.
 var composer = new SkillComposer(new DescriptionOverlapActivator());
 ToolRegistry registry = ToolRegistry.CreateDefault();
 
@@ -62,12 +66,12 @@ var optimizer = new AttuneGepaOptimizer(harness, judge, registry, maxSkills: 6, 
 UnifiedScenarioSplit split = await UnifiedScenarioLoader.LoadSplitAsync("unified-scenarios.json");
 Console.WriteLine($"train={split.Train.Count} validation={split.Validation.Count}\n");
 
-// Deliberately weak seed: a bare instruction, the three real tools on auto, and ONE baseline skill
-// with a RICH description (so the activator fires on elevation tasks) but a WEAK body (so there is
-// real headroom). Everything here is a decision variable the unified loop is free to rewrite.
+// Deliberately weak seed: a bare instruction, all six tools (3 real + 3 distractors) on auto, and ONE
+// baseline skill with a RICH description (so the activator fires on elevation tasks) but a WEAK body
+// (so there is real headroom). Everything here is a decision variable the unified loop is free to rewrite.
 var seed = new ChatOptionsOverlay(
     Instructions: "Answer the user's question.",
-    EnabledTools: ["lookup_population", "get_timezone", "convert_distance"],
+    EnabledTools: ["lookup_population", "get_timezone", "convert_distance", "lookup_stat", "convert_units", "get_city_info"],
     ToolChoice: "auto",
     Skills:
     [

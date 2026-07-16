@@ -13,15 +13,21 @@ public class ExpectedToolEvaluatorTests
             new FunctionCallContent("call1", toolName, new Dictionary<string, object?> { ["place"] = "Metroville" })
         ]));
 
-    private static async Task<bool> EvaluateAsync(string calledTool, string expectedTool)
+    private static ChatResponse ResponseWithoutCall() =>
+        new(new ChatMessage(ChatRole.Assistant, "No enabled tool serves this request."));
+
+    private static async Task<bool> EvaluateAsync(ChatResponse response, string expectedTool)
     {
         EvaluationResult result = await new ExpectedToolEvaluator().EvaluateAsync(
             [new ChatMessage(ChatRole.User, "q")],
-            ResponseCalling(calledTool),
+            response,
             additionalContext: [new ExpectedToolContext(expectedTool)]);
 
         return ToolCandidateReport.Boolean(result, ExpectedToolEvaluator.MetricName);
     }
+
+    private static Task<bool> EvaluateAsync(string calledTool, string expectedTool) =>
+        EvaluateAsync(ResponseCalling(calledTool), expectedTool);
 
     [Fact]
     public async Task DetectsCorrectTool() =>
@@ -30,4 +36,12 @@ public class ExpectedToolEvaluatorTests
     [Fact]
     public async Task DetectsWrongTool() =>
         Assert.False(await EvaluateAsync(calledTool: "get_timezone", expectedTool: "lookup_population"));
+
+    [Fact]
+    public async Task AbstainsWhenIrrelevance() =>
+        Assert.True(await EvaluateAsync(ResponseWithoutCall(), expectedTool: "none"));
+
+    [Fact]
+    public async Task PenalizesToolCallWhenIrrelevance() =>
+        Assert.False(await EvaluateAsync(ResponseCalling("lookup_population"), expectedTool: "none"));
 }

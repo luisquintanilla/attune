@@ -80,5 +80,59 @@
     "split": "validation",
     "question": "What is the time zone of Lakeside?",
     "expectedTool": "get_timezone"
+  },
+  {
+    "id": "irrelevance-celsius",
+    "split": "train",
+    "question": "Convert 20 degrees Celsius to Fahrenheit.",
+    "expectedTool": "none"
+  },
+  {
+    "id": "irrelevance-area",
+    "split": "train",
+    "question": "What is the land area of Metroville in square kilometers?",
+    "expectedTool": "none"
+  },
+  {
+    "id": "irrelevance-weather",
+    "split": "train",
+    "question": "What's the weather like in Lakeside right now?",
+    "expectedTool": "none"
+  },
+  {
+    "id": "irrelevance-currency",
+    "split": "train",
+    "question": "Convert 100 US dollars to euros.",
+    "expectedTool": "none"
+  },
+  {
+    "id": "irrelevance-founded",
+    "split": "train",
+    "question": "What year was Port Aurora founded?",
+    "expectedTool": "none"
+  },
+  {
+    "id": "irrelevance-weight",
+    "split": "train",
+    "question": "Convert 5 pounds to kilograms.",
+    "expectedTool": "none"
+  },
+  {
+    "id": "irrelevance-gdp",
+    "split": "validation",
+    "question": "What is the GDP of Metroville?",
+    "expectedTool": "none"
+  },
+  {
+    "id": "irrelevance-mayor",
+    "split": "validation",
+    "question": "Who is the mayor of Port Aurora?",
+    "expectedTool": "none"
+  },
+  {
+    "id": "irrelevance-fahrenheit",
+    "split": "validation",
+    "question": "Convert 98.6 degrees Fahrenheit to Celsius.",
+    "expectedTool": "none"
   }
 ]
