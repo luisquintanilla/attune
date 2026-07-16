@@ -71,6 +71,15 @@ public sealed class ToolRegistry
             (string city) => $"No general information about {city} is available here."),
     ]);
 
+    // Build a registry of DECLARATION-ONLY stub tools (name + description only). The delegates are
+    // never invoked during evaluation - the harness reads the tool-call NAME without executing it -
+    // so a trivial parameterless stub is enough to OFFER each tool for selection. Used by the BFCL
+    // slice (samples/13), where the tool union comes from real Berkeley Function-Calling Leaderboard
+    // functions and every description is seeded vague so the optimizer's tool:<name> component has
+    // headroom to make the tool axis move.
+    public static ToolRegistry CreateStubs(IEnumerable<(string Name, string Description)> tools) =>
+        new(tools.Select(t => new ToolSpec(t.Name, t.Description, () => "ok")));
+
     // --- canned deterministic data (invented, generic; no real PII/place data) ---
     private static readonly Dictionary<string, int> Populations = new(StringComparer.OrdinalIgnoreCase)
     {

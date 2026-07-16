@@ -13,4 +13,5 @@ namespace Attune.Core;
 [JsonSerializable(typeof(ToolScenarioExample[]))]
 [JsonSerializable(typeof(SkillScenarioExample[]))]
 [JsonSerializable(typeof(UnifiedScenario[]))]
+[JsonSerializable(typeof(BfclToolSpec[]))]
 internal sealed partial class AttuneJsonContext : JsonSerializerContext;

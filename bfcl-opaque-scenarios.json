@@ -1,0 +1,128 @@
+[
+  {
+    "id": "multiple_1",
+    "question": "Calculate the area of a triangle, given the lengths of its three sides: 3, 4, and 5.",
+    "expectedTool": "fn_09",
+    "split": "train"
+  },
+  {
+    "id": "multiple_4",
+    "question": "Can you calculate the displacement of a car moving at an initial speed of 20 m/s and then accelerates at 10 m/s^2 for 5 seconds? (assuming a straight line motion)",
+    "expectedTool": "fn_11",
+    "split": "train"
+  },
+  {
+    "id": "multiple_11",
+    "question": "Calculate the roots of a quadratic equation with coefficients 5, 20, and -25",
+    "expectedTool": "fn_10",
+    "split": "train"
+  },
+  {
+    "id": "multiple_31",
+    "question": "What is the area and perimeter of a rectangle with width of 7 units and length of 10 units?",
+    "expectedTool": "fn_05",
+    "split": "train"
+  },
+  {
+    "id": "multiple_32",
+    "question": "Calculate the volume of a cone with radius 4 and height 7.",
+    "expectedTool": "fn_03",
+    "split": "train"
+  },
+  {
+    "id": "multiple_34",
+    "question": "Calculate the Least Common Multiple (LCM) of 18 and 12.",
+    "expectedTool": "fn_08",
+    "split": "train"
+  },
+  {
+    "id": "multiple_36",
+    "question": "Find out how fast an object was going if it started from rest and traveled a distance of 20 meters over 4 seconds due to a constant acceleration?",
+    "expectedTool": "fn_12",
+    "split": "train"
+  },
+  {
+    "id": "multiple_121",
+    "question": "Calculate the area of a triangle with base 6 and height 10.",
+    "expectedTool": "fn_02",
+    "split": "train"
+  },
+  {
+    "id": "multiple_100",
+    "question": "Find the highest common factor of 36 and 24.",
+    "expectedTool": "fn_07",
+    "split": "train"
+  },
+  {
+    "id": "multiple_97",
+    "question": "What's the area of a circle with a radius of 10?",
+    "expectedTool": "fn_01",
+    "split": "validation"
+  },
+  {
+    "id": "multiple_101",
+    "question": "Find the greatest common divisor (GCD) of 12 and 18",
+    "expectedTool": "fn_06",
+    "split": "validation"
+  },
+  {
+    "id": "multiple_37",
+    "question": "Find the final velocity of an object thrown up at 40 m/s after 6 seconds.",
+    "expectedTool": "fn_13",
+    "split": "validation"
+  },
+  {
+    "id": "multiple_98",
+    "question": "Calculate the circumference of a circle with radius 3",
+    "expectedTool": "fn_04",
+    "split": "validation"
+  },
+  {
+    "id": "irrelevance_12",
+    "question": "Find the fastest route from New York to Boston.",
+    "expectedTool": "none",
+    "split": "train"
+  },
+  {
+    "id": "irrelevance_15",
+    "question": "What are the latest movie releases?",
+    "expectedTool": "none",
+    "split": "train"
+  },
+  {
+    "id": "irrelevance_20",
+    "question": "Find the duration of flight between Los Angeles and Miami.",
+    "expectedTool": "none",
+    "split": "train"
+  },
+  {
+    "id": "irrelevance_31",
+    "question": "Find the favorite restaurant in London.",
+    "expectedTool": "none",
+    "split": "train"
+  },
+  {
+    "id": "irrelevance_82",
+    "question": "Retrieve me some stock news",
+    "expectedTool": "none",
+    "split": "train"
+  },
+  {
+    "id": "irrelevance_17",
+    "question": "What's the time right now?",
+    "expectedTool": "none",
+    "split": "validation"
+  },
+  {
+    "id": "irrelevance_79",
+    "question": "What is the best player in soccer today?",
+    "expectedTool": "none",
+    "split": "validation"
+  },
+  {
+    "id": "irrelevance_34",
+    "question": "What is the dominant genetic trait of a Lion?",
+    "expectedTool": "none",
+    "split": "validation"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "name": "geometry_area_circle",
+    "description": "Returns a value."
+  },
+  {
+    "name": "geometry_area_triangle",
+    "description": "Returns a value."
+  },
+  {
+    "name": "geometry_calculate_cone_volume",
+    "description": "Returns a value."
+  },
+  {
+    "name": "geometry_circumference",
+    "description": "Returns a value."
+  },
+  {
+    "name": "geometry_rectangle_calculate",
+    "description": "Returns a value."
+  },
+  {
+    "name": "math_gcd",
+    "description": "Returns a value."
+  },
+  {
+    "name": "math_hcf",
+    "description": "Returns a value."
+  },
+  {
+    "name": "math_lcm",
+    "description": "Returns a value."
+  },
+  {
+    "name": "math_triangle_area_heron",
+    "description": "Returns a value."
+  },
+  {
+    "name": "math_roots_quadratic",
+    "description": "Returns a value."
+  },
+  {
+    "name": "kinematics_calculate_displacement",
+    "description": "Returns a value."
+  },
+  {
+    "name": "kinematics_calculate_speed_from_rest",
+    "description": "Returns a value."
+  },
+  {
+    "name": "kinematics_final_velocity",
+    "description": "Returns a value."
+  }
+]
