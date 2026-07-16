@@ -129,6 +129,23 @@ public class UnifiedScoringTests
     }
 
     [Fact]
+    public void NoneSkillTaskRoutesIntoSkillObjectiveAndPenalizesActivation()
+    {
+        // A context-free task marked expectedSkill:"none" still expects a skill decision (to abstain),
+        // so it routes into the skill objective: 1.0 when nothing fired, 0.0 when a skill over-fired.
+        var task = new UnifiedScenario("n", "q", ExpectedTool: "none", ExpectedSkill: "none");
+        Assert.True(task.ExpectsSkill);
+
+        IReadOnlyDictionary<string, double> abstained = UnifiedScoring.ComputeObjectives(
+            task, new EvaluationResult(new BooleanMetric(ExpectedSkillEvaluator.ActivatedMetricName, true)), Weights);
+        IReadOnlyDictionary<string, double> overFired = UnifiedScoring.ComputeObjectives(
+            task, new EvaluationResult(new BooleanMetric(ExpectedSkillEvaluator.ActivatedMetricName, false)), Weights);
+
+        Assert.Equal(1.0, abstained[UnifiedObjectives.Skill], 3);
+        Assert.Equal(0.0, overFired[UnifiedObjectives.Skill], 3);
+    }
+
+    [Fact]
     public void ScenarioHelpersReflectPresentFields()
     {
         var answer = new UnifiedScenario("a", "q", GroundingContext: "ctx", ReferenceAnswer: "ref", Split: "validation");
@@ -168,6 +185,40 @@ public class OverlayComponentsTests
         Assert.Contains(OverlayComponents.SystemPrompt, keys);
         Assert.Contains("tool:lookup_population", keys);
         Assert.Contains("skill:elevation-summary", keys);
+        Assert.Contains("skilldesc:elevation-summary", keys); // the activation cue is its own component
+    }
+
+    [Fact]
+    public void GetAndSetSkillDescriptionAddressTheActivationCue()
+    {
+        var original = new ChatOptionsOverlay(Skills: [new Skill("elevation-summary", "old cue", "body")]);
+        Assert.Equal("old cue", OverlayComponents.Get(original, "skilldesc:elevation-summary"));
+
+        ChatOptionsOverlay updated = OverlayComponents.Set(original, "skilldesc:elevation-summary", "new cue");
+
+        Assert.Equal("old cue", OverlayComponents.Get(original, "skilldesc:elevation-summary")); // original intact
+        Assert.Equal("new cue", OverlayComponents.Get(updated, "skilldesc:elevation-summary"));
+        Assert.Equal("body", updated.Skills![0].Body); // body untouched by a description edit
+    }
+
+    [Fact]
+    public void SkillDescriptionAndBodyAreIndependentComponents()
+    {
+        var original = new ChatOptionsOverlay(Skills: [new Skill("s", "cue0", "body0")]);
+        ChatOptionsOverlay descOnly = OverlayComponents.Set(original, "skilldesc:s", "cue1");
+        ChatOptionsOverlay both = OverlayComponents.Set(descOnly, "skill:s", "body1");
+
+        Assert.Equal("cue1", OverlayComponents.Get(both, "skilldesc:s"));
+        Assert.Equal("body1", OverlayComponents.Get(both, "skill:s"));
+    }
+
+    [Fact]
+    public void SetUnknownSkillDescriptionIsNoOp()
+    {
+        var original = new ChatOptionsOverlay(Skills: [new Skill("elevation-summary", "d", "b")]);
+        ChatOptionsOverlay updated = OverlayComponents.Set(original, "skilldesc:missing", "x");
+
+        Assert.Same(original, updated);
     }
 
     [Fact]

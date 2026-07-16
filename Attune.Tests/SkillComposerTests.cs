@@ -59,6 +59,19 @@ public class SkillComposerTests
     }
 
     [Fact]
+    public void ActivationKeysOffDescriptionNotName()
+    {
+        // The skill NAME shares a token with the task, but its DESCRIPTION does not. With
+        // description-only activation (the skilldesc lever), the skill must NOT fire.
+        Skill nameOnly = new("frobnicate", "cartographic coordinate reconciliation internals", "NAME-BODY");
+        SkillComposition composition = Composer().Compose("BASE", [nameOnly], "please frobnicate the widget");
+
+        Assert.Empty(composition.ActivatedSkills);
+        Assert.DoesNotContain("NAME-BODY", composition.Instructions);
+        Assert.Contains("frobnicate", composition.Instructions); // still advertised in the catalog
+    }
+
+    [Fact]
     public void NoSkillsLeavesBaseInstructionUntouched()
     {
         SkillComposition composition = Composer().Compose("BASE", null, "anything");

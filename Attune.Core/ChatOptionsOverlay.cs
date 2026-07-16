@@ -5,7 +5,8 @@ using Microsoft.Extensions.AI;
 namespace Attune.Core;
 
 // A reusable, named instruction fragment (Foundry "Agent Skills" shape). Description is the
-// activation cue (kept FIXED when a skill body is optimized); Body is the refinable text.
+// activation cue (an optimizable component, addressed as skilldesc: — the reflector rescopes it
+// to control firing); Body is the refinable answer-quality text (addressed as skill:).
 public sealed record Skill(string Name, string Description, string Body);
 
 public sealed record ChatOptionsOverlay(

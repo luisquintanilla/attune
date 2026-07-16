@@ -16,8 +16,11 @@ public sealed class ExpectedSkillContext(string? expectedSkill, IReadOnlyList<st
     public IReadOnlyList<string> ActivatedSkills { get; } = activatedSkills;
 }
 
-// Deterministic check: did the skill that SHOULD handle this task actually activate? Items with no
-// ExpectedSkill (discovery targets) report a null/unknown metric so they never penalize activation.
+// Deterministic check on progressive-disclosure activation, with a symmetric failure surface so the
+// axis is optimizer-movable (the reflector tunes skilldesc:<name>):
+//   expected == null  -> Unknown (discovery target; never penalizes).
+//   expected == "none"-> abstain sentinel: pass iff NO skill fired (skill-side BFCL irrelevance).
+//   expected == X     -> pass iff X fired AND no unexpected skill fired (penalizes over-activation).
 public sealed class ExpectedSkillEvaluator : IEvaluator
 {
     public const string ActivatedMetricName = "ExpectedSkillActivated";
@@ -44,16 +47,38 @@ public sealed class ExpectedSkillEvaluator : IEvaluator
             return ValueTask.FromResult(new EvaluationResult(unknown));
         }
 
-        bool activated = context!.ActivatedSkills.Contains(expected, StringComparer.OrdinalIgnoreCase);
-        var metric = new BooleanMetric(
-            ActivatedMetricName,
-            activated,
-            activated ? $"The expected skill '{expected}' activated for this task." : $"The expected skill '{expected}' did not activate.")
+        IReadOnlyList<string> activated = context!.ActivatedSkills;
+        bool expectsNone = string.Equals(expected, "none", StringComparison.OrdinalIgnoreCase);
+
+        bool ok;
+        string reason;
+        if (expectsNone)
+        {
+            ok = activated.Count == 0;
+            reason = ok
+                ? "Correctly activated no skill (none applied)."
+                : $"No skill applied, but activated [{string.Join(", ", activated)}].";
+        }
+        else
+        {
+            bool fired = activated.Contains(expected, StringComparer.OrdinalIgnoreCase);
+            string[] extra = [.. activated.Where(s => !string.Equals(s, expected, StringComparison.OrdinalIgnoreCase))];
+            ok = fired && extra.Length == 0;
+            reason = ok
+                ? $"Only the expected skill '{expected}' activated."
+                : !fired
+                    ? $"The expected skill '{expected}' did not activate."
+                    : $"Expected only '{expected}', but also activated [{string.Join(", ", extra)}].";
+        }
+
+        var metric = new BooleanMetric(ActivatedMetricName, ok, reason)
         {
             Interpretation = new EvaluationMetricInterpretation(
-                activated ? EvaluationRating.Good : EvaluationRating.Poor,
-                failed: !activated,
-                reason: activated ? "Expected skill fired." : "Expected skill did not fire (progressive disclosure missed it).")
+                ok ? EvaluationRating.Good : EvaluationRating.Poor,
+                failed: !ok,
+                reason: expectsNone
+                    ? (ok ? "Correctly abstained." : "A skill fired when none applied.")
+                    : (ok ? "Exactly the expected skill fired." : "Wrong, missing, or over-activated skill."))
         };
 
         return ValueTask.FromResult(new EvaluationResult(metric));

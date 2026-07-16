@@ -10,12 +10,13 @@
 // The all-in-one (mini-GEPA) pipeline. Instead of four standalone optimizers each with its own
 // dataset, scorer, and JSON, this optimizes the WHOLE ChatOptionsOverlay - instructions, per-tool
 // descriptions, and per-skill bodies - against ONE unified dataset and ONE multi-objective rubric.
-// It adopts GEPA's technique: pick one addressable component, reflect on its failing traces, mutate
-// it, accept iff the composite improves, and keep a per-instance Pareto population for parent
-// diversity, plus a skill-discovery move for uncovered failures. Every role is an IChatClient
-// (system-under-test = the pool; reflector + judge = the eval model); the candidate is the overlay;
-// the trace is the ChatResponse. Model selection is a SEPARATE outer sweep (a deployment can't be
-// reflectively rewritten), exactly as Foundry/DSPy/GEPA treat it.
+// It adopts GEPA's technique in full: pick one addressable component, reflect on its failing traces,
+// mutate it, keep a per-instance Pareto population for parent diversity, a skill-discovery move for
+// uncovered failures, and system-aware MERGE that recombines two frontier candidates' different wins.
+// A child is kept in the pool when it beats its PARENT; the final overlay is the pool argmax. Every
+// role is an IChatClient (system-under-test = the pool; reflector + judge = the eval model); the
+// candidate is the overlay; the trace is the ChatResponse. Model selection is a SEPARATE outer sweep
+// (a deployment can't be reflectively rewritten), exactly as Foundry/DSPy/GEPA treat it.
 //
 // The unified dataset (unified-scenarios.json) exercises all four objectives at once:
 //   answer quality  - grounded elevation + river questions (F1 + equivalence + citation, minus a
@@ -23,9 +24,12 @@
 //   tool selection  - context-free questions: population/timezone/distance (right function called?)
 //                     PLUS BFCL-style irrelevance lures (expectedTool="none") where no enabled tool
 //                     applies and the win is to ABSTAIN - so the tool DESCRIPTIONS carry the signal,
-//   skill activation- elevation questions carry expectedSkill=elevation-summary (did it fire?),
+//   skill activation- elevation questions carry expectedSkill=elevation-summary (did it fire?), while
+//                     every context-free question carries expectedSkill="none" (a distractor skill
+//                     over-fires there at baseline, so the win is to narrow skilldesc:general-lookup),
 //   tokens          - the cost proxy (fewer is better), always applicable.
-// The baseline seeds ONE skill (elevation-summary) with a weak body; the river questions are
+// The baseline seeds TWO skills: elevation-summary (weak body -> answer headroom) and a broad
+// general-lookup distractor (over-activates -> skill-axis headroom); the river questions are
 // UNCOVERED, so the discovery move should synthesize a new skill for them.
 //
 // Reads the repo-root unified-scenarios.json, so run from the repo root:
@@ -66,9 +70,12 @@ var optimizer = new AttuneGepaOptimizer(harness, judge, registry, maxSkills: 6, 
 UnifiedScenarioSplit split = await UnifiedScenarioLoader.LoadSplitAsync("unified-scenarios.json");
 Console.WriteLine($"train={split.Train.Count} validation={split.Validation.Count}\n");
 
-// Deliberately weak seed: a bare instruction, all six tools (3 real + 3 distractors) on auto, and ONE
-// baseline skill with a RICH description (so the activator fires on elevation tasks) but a WEAK body
-// (so there is real headroom). Everything here is a decision variable the unified loop is free to rewrite.
+// Deliberately weak seed: a bare instruction, all six tools (3 real + 3 distractors) on auto, and TWO
+// baseline skills. elevation-summary has a RICH description (fires on elevation tasks) but a WEAK body
+// (real answer-quality headroom). general-lookup is a DISTRACTOR: a deliberately broad activation cue
+// that OVER-FIRES on every context-free task (which all carry expectedSkill="none"), so the baseline
+// skill axis craters - the reflective loop has to NARROW skilldesc:general-lookup for it to recover.
+// Everything here is a decision variable the unified loop is free to rewrite.
 var seed = new ChatOptionsOverlay(
     Instructions: "Answer the user's question.",
     EnabledTools: ["lookup_population", "get_timezone", "convert_distance", "lookup_stat", "convert_units", "get_city_info"],
@@ -78,7 +85,11 @@ var seed = new ChatOptionsOverlay(
         new Skill(
             Name: "elevation-summary",
             Description: "Handles questions about the elevation, height, or altitude of a mountain, peak, ridge, or summit - how tall or how high a landform stands in meters.",
-            Body: "Answer the question.")
+            Body: "Answer the question."),
+        new Skill(
+            Name: "general-lookup",
+            Description: "Look up, convert, or state any value, number, amount, population, people, distance, area, time zone, temperature, currency, weather, year, founded date, mayor, or general fact about a place, city, or country such as Metroville, Port Aurora, or Lakeside.",
+            Body: "Give a brief, direct answer.")
     ]);
 
 // === Optimize everything at once ===

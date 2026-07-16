@@ -37,13 +37,14 @@ public sealed record FullOptimizationResult(
     ChatOptionsOverlay BestOverlay);
 
 // The all-in-one (mini-GEPA) optimizer. It optimizes the WHOLE ChatOptionsOverlay — instructions,
-// per-tool descriptions, and per-skill bodies — against ONE unified dataset and ONE multi-objective
-// rubric, by adopting GEPA's *technique*: pick a component, reflect on its failing traces to mutate
-// it, accept iff the composite improves, and keep a per-instance Pareto population for parent
-// diversity + a skill-discovery move. Every role is an IChatClient (system-under-test = the harness's
-// pool; reflector = reflectorClient); the candidate is the overlay; the trace is the ChatResponse.
-// Model selection is a SEPARATE outer sweep (SweepModelsAsync) because a deployment can't be
-// reflectively rewritten. Reflection runs on TRAIN; validation stays strictly held out.
+// per-tool descriptions, and per-skill activation cues + bodies — against ONE unified dataset and ONE
+// multi-objective rubric, by adopting GEPA's *technique*: pick a component, reflect on its failing
+// traces to mutate it, keep a per-instance Pareto population for parent diversity, a skill-discovery
+// move, and system-aware MERGE that recombines two frontier members' different wins into one child.
+// Every role is an IChatClient (system-under-test = the harness's pool; reflector = reflectorClient);
+// the candidate is the overlay; the trace is the ChatResponse. Model selection is a SEPARATE outer
+// sweep (SweepModelsAsync) because a deployment can't be reflectively rewritten. Reflection runs on
+// TRAIN; validation stays strictly held out.
 public sealed class AttuneGepaOptimizer(
     UnifiedEvaluationHarness harness,
     IChatClient reflectorClient,
@@ -51,7 +52,8 @@ public sealed class AttuneGepaOptimizer(
     int maxSkills = 6,
     int rounds = 1,
     int minibatch = 4,
-    int seed = 1234)
+    int seed = 1234,
+    int maxMerges = 3)
 {
     private const double DiscoveryThreshold = 0.75;
 
@@ -69,12 +71,17 @@ public sealed class AttuneGepaOptimizer(
 
         UnifiedCandidateReport best = baseline;
         ChatOptionsOverlay bestOverlay = seedOverlay;
+        int bestId = 0;
         List<UnifiedCandidateReport> history = [baseline];
         List<ComponentMutation> mutations = [];
 
         // Pareto population over TRAIN instances (validation stays held out for the final report).
         var population = new ParetoPopulation([.. train.Select(t => t.Id)]);
         List<(ChatOptionsOverlay Overlay, UnifiedCandidateReport Report)> members = [(seedOverlay, baseline)];
+        // Lineage parallel to `members` (GEPA's parent_program_for_candidate): the seed has no parents,
+        // a mutation/discovery child has one parent, a merge child has two. Drives ancestry for merge.
+        List<int[]> parents = [[]];
+        HashSet<(int, int, int)> mergedTriplets = [];
         population.Add(0, baseline.PerInstance());
 
         // Tool components = the registry tools that the seed actually enables.
@@ -106,16 +113,22 @@ public sealed class AttuneGepaOptimizer(
                 history.Add(report);
                 UnifiedEvaluationHarness.PrintCandidate($"iter {iteration}: mutate {OverlayComponents.Describe(component)} (train)", report);
 
-                bool accepted = report.Score > best.Score;
+                // GEPA-faithful: the honest per-move flag is "beat the PARENT" (not the global best),
+                // so a real per-component win stays visible even when another component currently leads.
+                bool accepted = report.Score > parentReport.Score;
                 mutations.Add(new ComponentMutation(iteration, component, "mutate", accepted, parentReport.Score, report.Score));
 
                 members.Add((candidate, report));
+                parents.Add([parentId]);
                 population.Add(members.Count - 1, report.PerInstance());
 
-                if (accepted)
+                // Final selection is the pool argmax over ALL evaluated candidates (independent of the
+                // per-move accept flag), so a globally-best component/merge win is what gets returned.
+                if (report.Score > best.Score)
                 {
                     best = report;
                     bestOverlay = candidate;
+                    bestId = members.Count - 1;
                 }
             }
 
@@ -137,14 +150,58 @@ public sealed class AttuneGepaOptimizer(
                         bool accepted = report.Score > best.Score;
                         mutations.Add(new ComponentMutation(iteration, OverlayComponents.SkillKey(discovered.Name), "discover", accepted, best.Score, report.Score));
                         members.Add((candidate, report));
+                        parents.Add([bestId]);
                         population.Add(members.Count - 1, report.PerInstance());
 
                         if (accepted)
                         {
                             best = report;
                             bestOverlay = candidate;
+                            bestId = members.Count - 1;
                         }
                     }
+                }
+            }
+
+            // MERGE: GEPA's 3rd pillar — recombine two Pareto-frontier members that improved DIFFERENT
+            // components into one child carrying BOTH wins, so per-component gains compound (not compete).
+            for (int m = 0; m < maxMerges; m++)
+            {
+                List<double> aggScores = [.. members.Select(x => x.Report.Score)];
+                MergeAttempt? attempt = MergeProposer.TryFind(
+                    [.. members.Select(x => x.Overlay)],
+                    parents,
+                    aggScores,
+                    population.Frontier(),
+                    toolNames,
+                    mergedTriplets,
+                    random);
+
+                if (attempt is null)
+                {
+                    break;
+                }
+
+                mergedTriplets.Add((attempt.Id1, attempt.Id2, attempt.Ancestor));
+
+                iteration++;
+                UnifiedCandidateReport report = await harness.EvaluateAsync(iteration, attempt.Child, train, cancellationToken);
+                history.Add(report);
+                UnifiedEvaluationHarness.PrintCandidate($"iter {iteration}: merge #{attempt.Id1}+#{attempt.Id2} (train)", report);
+
+                double parentBest = Math.Max(members[attempt.Id1].Report.Score, members[attempt.Id2].Report.Score);
+                bool accepted = report.Score > parentBest;
+                mutations.Add(new ComponentMutation(iteration, $"merge:{attempt.Id1}+{attempt.Id2}", "merge", accepted, parentBest, report.Score));
+
+                members.Add((attempt.Child, report));
+                parents.Add([attempt.Id1, attempt.Id2]);
+                population.Add(members.Count - 1, report.PerInstance());
+
+                if (report.Score > best.Score)
+                {
+                    best = report;
+                    bestOverlay = attempt.Child;
+                    bestId = members.Count - 1;
                 }
             }
         }
@@ -224,6 +281,11 @@ public sealed class AttuneGepaOptimizer(
             return ProposeToolDescriptionAsync(component[OverlayComponents.ToolPrefix.Length..], overlay, feedback, iteration, cancellationToken);
         }
 
+        if (component.StartsWith(OverlayComponents.SkillDescPrefix, StringComparison.Ordinal))
+        {
+            return ProposeSkillDescriptionAsync(component[OverlayComponents.SkillDescPrefix.Length..], overlay, feedback, iteration, cancellationToken);
+        }
+
         if (component.StartsWith(OverlayComponents.SkillPrefix, StringComparison.Ordinal))
         {
             return ProposeSkillBodyAsync(component[OverlayComponents.SkillPrefix.Length..], overlay, feedback, iteration, cancellationToken);
@@ -278,6 +340,35 @@ public sealed class AttuneGepaOptimizer(
         ];
 
         ChatResponse response = await reflectorClient.GetResponseAsync(messages, ReflectorOptions(7000 + iteration), cancellationToken);
+        return ExtractTag(response.Text, "description", 400);
+    }
+
+    private async Task<string?> ProposeSkillDescriptionAsync(string name, ChatOptionsOverlay overlay, string feedback, int iteration, CancellationToken cancellationToken)
+    {
+        Skill? skill = overlay.Skills?.FirstOrDefault(s => string.Equals(s.Name, name, StringComparison.OrdinalIgnoreCase));
+        if (skill is null)
+        {
+            return null;
+        }
+
+        List<ChatMessage> messages =
+        [
+            new(ChatRole.System, "You tune ONE skill's DESCRIPTION, which is its ACTIVATION CUE: the skill fires when a task's wording overlaps this description. Make it fire on THIS skill's class of task and abstain on every other task. Return only the replacement description inside <description>...</description>. No prose, no code fences."),
+            new(ChatRole.User, $$"""
+            Skill: {{skill.Name}}
+            What it does when it fires (its body, FIXED here): {{skill.Body}}
+
+            Current description (activation cue):
+            <description>{{skill.Description}}</description>
+
+            Activation failures (false activations = it fired on a task that did NOT want it, including "none" tasks; misses = a task expected it but it did not fire):
+            {{feedback}}
+
+            Rewrite the description so it activates ONLY for this skill's own class of task: keep the concrete trigger words unique to that class, and drop generic words that make it fire on unrelated tasks. One or two sentences.
+            """)
+        ];
+
+        ChatResponse response = await reflectorClient.GetResponseAsync(messages, ReflectorOptions(8500 + iteration), cancellationToken);
         return ExtractTag(response.Text, "description", 400);
     }
 

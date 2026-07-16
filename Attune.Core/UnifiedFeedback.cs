@@ -18,6 +18,11 @@ public static class UnifiedFeedback
             return BuildTool(componentKey[OverlayComponents.ToolPrefix.Length..], runs, take);
         }
 
+        if (componentKey.StartsWith(OverlayComponents.SkillDescPrefix, StringComparison.Ordinal))
+        {
+            return BuildSkillActivation(componentKey[OverlayComponents.SkillDescPrefix.Length..], runs, take);
+        }
+
         if (componentKey.StartsWith(OverlayComponents.SkillPrefix, StringComparison.Ordinal))
         {
             return BuildSkill(componentKey[OverlayComponents.SkillPrefix.Length..], runs, take);
@@ -73,6 +78,38 @@ public static class UnifiedFeedback
             Question: {{r.Example.Question}}
             Expected tool: {{r.Example.ExpectedTool}}
             Called tool: {{r.CalledTool ?? "(none)"}}
+            Reasons: {{EvaluationHarness.MetricReasons(r.Metrics)}}
+            """));
+    }
+
+    // A skill's DESCRIPTION owns activation (progressive disclosure): show FALSE ACTIVATIONS (this
+    // skill fired on a task that did not want it — including "none" tasks) and MISSES (a task expected
+    // this skill but it did not fire), so the rewrite can scope the activation cue up or down.
+    private static string BuildSkillActivation(string name, IReadOnlyList<UnifiedExampleRun> runs, int take)
+    {
+        List<UnifiedExampleRun> falseActivations =
+        [
+            .. runs.Where(r => r.ActivatedSkills.Contains(name, StringComparer.OrdinalIgnoreCase)
+                && !string.Equals(r.Example.ExpectedSkill, name, StringComparison.OrdinalIgnoreCase))
+        ];
+
+        List<UnifiedExampleRun> misses =
+        [
+            .. runs.Where(r => string.Equals(r.Example.ExpectedSkill, name, StringComparison.OrdinalIgnoreCase)
+                && !r.ActivatedSkills.Contains(name, StringComparer.OrdinalIgnoreCase))
+        ];
+
+        IEnumerable<UnifiedExampleRun> relevant = falseActivations.Concat(misses).DistinctBy(r => r.Example.Id).Take(take);
+        if (!relevant.Any())
+        {
+            relevant = runs.Take(take);
+        }
+
+        return Join(relevant.Select(r => $$"""
+            Task: {{r.Example.Id}}
+            Question: {{r.Example.Question}}
+            Wanted skill: {{r.Example.ExpectedSkill ?? "(other/none)"}}
+            Activated: {{(r.ActivatedSkills.Count == 0 ? "(none)" : string.Join("+", r.ActivatedSkills))}}
             Reasons: {{EvaluationHarness.MetricReasons(r.Metrics)}}
             """));
     }

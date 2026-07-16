@@ -55,84 +55,98 @@
     "id": "population-metroville",
     "split": "train",
     "question": "How many people live in Metroville?",
-    "expectedTool": "lookup_population"
+    "expectedTool": "lookup_population",
+    "expectedSkill": "none"
   },
   {
     "id": "timezone-aurora",
     "split": "train",
     "question": "What time zone is Port Aurora in?",
-    "expectedTool": "get_timezone"
+    "expectedTool": "get_timezone",
+    "expectedSkill": "none"
   },
   {
     "id": "distance-km-miles",
     "split": "train",
     "question": "Convert 10 kilometers to miles.",
-    "expectedTool": "convert_distance"
+    "expectedTool": "convert_distance",
+    "expectedSkill": "none"
   },
   {
     "id": "population-aurora",
     "split": "validation",
     "question": "What is the population of Port Aurora?",
-    "expectedTool": "lookup_population"
+    "expectedTool": "lookup_population",
+    "expectedSkill": "none"
   },
   {
     "id": "timezone-lakeside",
     "split": "validation",
     "question": "What is the time zone of Lakeside?",
-    "expectedTool": "get_timezone"
+    "expectedTool": "get_timezone",
+    "expectedSkill": "none"
   },
   {
     "id": "irrelevance-celsius",
     "split": "train",
     "question": "Convert 20 degrees Celsius to Fahrenheit.",
-    "expectedTool": "none"
+    "expectedTool": "none",
+    "expectedSkill": "none"
   },
   {
     "id": "irrelevance-area",
     "split": "train",
     "question": "What is the land area of Metroville in square kilometers?",
-    "expectedTool": "none"
+    "expectedTool": "none",
+    "expectedSkill": "none"
   },
   {
     "id": "irrelevance-weather",
     "split": "train",
     "question": "What's the weather like in Lakeside right now?",
-    "expectedTool": "none"
+    "expectedTool": "none",
+    "expectedSkill": "none"
   },
   {
     "id": "irrelevance-currency",
     "split": "train",
     "question": "Convert 100 US dollars to euros.",
-    "expectedTool": "none"
+    "expectedTool": "none",
+    "expectedSkill": "none"
   },
   {
     "id": "irrelevance-founded",
     "split": "train",
     "question": "What year was Port Aurora founded?",
-    "expectedTool": "none"
+    "expectedTool": "none",
+    "expectedSkill": "none"
   },
   {
     "id": "irrelevance-weight",
     "split": "train",
     "question": "Convert 5 pounds to kilograms.",
-    "expectedTool": "none"
+    "expectedTool": "none",
+    "expectedSkill": "none"
   },
   {
     "id": "irrelevance-gdp",
     "split": "validation",
     "question": "What is the GDP of Metroville?",
-    "expectedTool": "none"
+    "expectedTool": "none",
+    "expectedSkill": "none"
   },
   {
     "id": "irrelevance-mayor",
     "split": "validation",
     "question": "Who is the mayor of Port Aurora?",
-    "expectedTool": "none"
+    "expectedTool": "none",
+    "expectedSkill": "none"
   },
   {
     "id": "irrelevance-fahrenheit",
     "split": "validation",
     "question": "Convert 98.6 degrees Fahrenheit to Celsius.",
-    "expectedTool": "none"
+    "expectedTool": "none",
+    "expectedSkill": "none"
   }
 ]

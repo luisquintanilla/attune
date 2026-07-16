@@ -4,18 +4,24 @@ namespace Attune.Core;
 // named "component" at a time (GEPA's dict[str,str] view). A component is addressed by key:
 //   system_prompt        -> Instructions
 //   tool:<name>          -> ToolDescriptions[<name>]
-//   skill:<name>         -> the Body of the skill named <name>
-// Get/Set are pure over the immutable overlay (Set returns a new overlay), so a mutation to one
-// component never clobbers the others.
+//   skill:<name>         -> the Body of the skill named <name>          (answer quality when fired)
+//   skilldesc:<name>     -> the Description of the skill named <name>   (the activation cue)
+// A skill contributes TWO text components: its description drives progressive-disclosure activation
+// (exactly like a tool's description drives selection), and its body drives answer quality once it
+// fires. Get/Set are pure over the immutable overlay (Set returns a new overlay), so a mutation to
+// one component never clobbers the others.
 public static class OverlayComponents
 {
     public const string SystemPrompt = "system_prompt";
     public const string ToolPrefix = "tool:";
     public const string SkillPrefix = "skill:";
+    public const string SkillDescPrefix = "skilldesc:";
 
     public static string ToolKey(string name) => ToolPrefix + name;
 
     public static string SkillKey(string name) => SkillPrefix + name;
+
+    public static string SkillDescKey(string name) => SkillDescPrefix + name;
 
     // Enumerates the addressable components of an overlay. Tool components come from the supplied
     // tool names (typically the registry's enabled tools) unioned with any already-overridden
@@ -52,6 +58,7 @@ public static class OverlayComponents
         {
             foreach (Skill skill in skills)
             {
+                keys.Add(SkillDescKey(skill.Name));
                 keys.Add(SkillKey(skill.Name));
             }
         }
@@ -70,6 +77,12 @@ public static class OverlayComponents
         {
             string name = key[ToolPrefix.Length..];
             return overlay.ToolDescriptions is not null && overlay.ToolDescriptions.TryGetValue(name, out string? value) ? value : null;
+        }
+
+        if (key.StartsWith(SkillDescPrefix, StringComparison.Ordinal))
+        {
+            string name = key[SkillDescPrefix.Length..];
+            return overlay.Skills?.FirstOrDefault(s => string.Equals(s.Name, name, StringComparison.OrdinalIgnoreCase))?.Description;
         }
 
         if (key.StartsWith(SkillPrefix, StringComparison.Ordinal))
@@ -100,6 +113,25 @@ public static class OverlayComponents
             return overlay with { ToolDescriptions = descriptions };
         }
 
+        if (key.StartsWith(SkillDescPrefix, StringComparison.Ordinal))
+        {
+            string name = key[SkillDescPrefix.Length..];
+            if (overlay.Skills is not { Length: > 0 } skills)
+            {
+                return overlay;
+            }
+
+            int index = Array.FindIndex(skills, s => string.Equals(s.Name, name, StringComparison.OrdinalIgnoreCase));
+            if (index < 0)
+            {
+                return overlay;
+            }
+
+            Skill[] updated = [.. skills];
+            updated[index] = updated[index] with { Description = value };
+            return overlay with { Skills = updated };
+        }
+
         if (key.StartsWith(SkillPrefix, StringComparison.Ordinal))
         {
             string name = key[SkillPrefix.Length..];
@@ -126,6 +158,7 @@ public static class OverlayComponents
     {
         SystemPrompt => "system instruction",
         var k when k.StartsWith(ToolPrefix, StringComparison.Ordinal) => $"description of tool '{k[ToolPrefix.Length..]}'",
+        var k when k.StartsWith(SkillDescPrefix, StringComparison.Ordinal) => $"activation cue of skill '{k[SkillDescPrefix.Length..]}'",
         var k when k.StartsWith(SkillPrefix, StringComparison.Ordinal) => $"body of skill '{k[SkillPrefix.Length..]}'",
         _ => key
     };

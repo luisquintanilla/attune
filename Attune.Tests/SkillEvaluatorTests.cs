@@ -45,6 +45,32 @@ public class SkillEvaluatorTests
         Assert.False(metric.Interpretation.Failed);
     }
 
+    [Fact]
+    public async Task ExpectedSkillActivated_False_WhenOverActivated()
+    {
+        // The expected skill fired, but so did an unwanted one: over-activation must fail the axis.
+        BooleanMetric metric = await EvaluateActivationAsync("population-summary", "population-summary", "general-lookup");
+        Assert.False(metric.Value);
+        Assert.True(metric.Interpretation!.Failed);
+    }
+
+    [Fact]
+    public async Task ExpectedNone_True_WhenNothingFires()
+    {
+        // Skill-side BFCL irrelevance: the win on a "none" task is to abstain (no skill fires).
+        BooleanMetric metric = await EvaluateActivationAsync("none");
+        Assert.True(metric.Value);
+        Assert.False(metric.Interpretation!.Failed);
+    }
+
+    [Fact]
+    public async Task ExpectedNone_False_WhenAnySkillFires()
+    {
+        BooleanMetric metric = await EvaluateActivationAsync("none", "general-lookup");
+        Assert.False(metric.Value);
+        Assert.True(metric.Interpretation!.Failed);
+    }
+
     private static EvaluationResult Metrics(double f1, double equivalence, bool cited, double latencyMs, double groundedness, bool skillActivated) =>
         new(
             new NumericMetric(F1Evaluator.F1MetricName, f1),

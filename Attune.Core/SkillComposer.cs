@@ -10,8 +10,10 @@ public interface ISkillActivator
     bool ShouldActivate(Skill skill, string task);
 }
 
-// Deterministic v1 activator: a skill fires when its name/description shares at least
-// `minOverlap` significant tokens with the task. Offline-testable and cheap (no model call).
+// Deterministic v1 activator: a skill fires when its DESCRIPTION shares at least `minOverlap`
+// significant tokens with the task. The description is the activation cue (progressive disclosure),
+// so keying only off it — not the name — makes the cue the single optimizable lever the reflective
+// loop rewrites via the skilldesc:<name> component. Offline-testable and cheap (no model call).
 // Swap for an embedding/LLM activator behind this same interface later.
 public sealed class DescriptionOverlapActivator(int minOverlap = 1) : ISkillActivator
 {
@@ -30,7 +32,7 @@ public sealed class DescriptionOverlapActivator(int minOverlap = 1) : ISkillActi
             return false;
         }
 
-        int overlap = Tokenize($"{skill.Name} {skill.Description}").Count(taskTokens.Contains);
+        int overlap = Tokenize(skill.Description).Count(taskTokens.Contains);
         return overlap >= minOverlap;
     }
 
