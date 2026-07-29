@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" width="860" height="340" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="title">Training versus held-out validation</title>
+<desc id="desc">One labelled dataset is divided into a training split (everything not tagged validation) and a held-out validation split. The GEPA loop tunes repeatedly on the training split only; the headline number is measured once on the untouched validation split, so it reflects honest generalization rather than memorization. Example held-out results: instructions improve from 0.682 to 0.898 and tools from 0.863 to 0.938.</desc>
+<defs>
+<marker id="arw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="arwG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker>
+<marker id="arwR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+</defs>
+<text x="430.0" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#64748b" text-anchor="middle">Train on one split, report on another</text>
+<text x="430.0" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#64748b" text-anchor="middle" font-style="italic">don't grade the optimizer on its own homework</text>
+<rect x="70" y="92" width="480" height="58" rx="10" fill="#059669" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="310.0" y="118.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">TRAINING split</text>
+<text x="310.0" y="136.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#dcfce7" text-anchor="middle">everything not tagged "validation"</text>
+<rect x="556" y="92" width="234" height="58" rx="10" fill="#b45309" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="673.0" y="118.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">VALIDATION</text>
+<text x="673.0" y="136.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#fde68a" text-anchor="middle">held out</text>
+<text x="70" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="start">one labelled dataset</text>
+<rect x="70" y="208" width="480" height="74" rx="10" fill="#7c3aed" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="310.0" y="234.42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">the GEPA loop tunes here</text>
+<text x="310.0" y="248.57" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#eef2ff" text-anchor="middle">reflect → mutate → evaluate → select,</text>
+<text x="310.0" y="263.57" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#eef2ff" text-anchor="middle">over and over on TRAIN only</text>
+<path d="M 310.0 150 L 310.0 208" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arw)"/>
+<rect x="556" y="208" width="234" height="74" rx="10" fill="#92400e" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="673.0" y="234.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">the headline number</text>
+<text x="673.0" y="248.57" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#fde68a" text-anchor="middle">measured ONCE, here</text>
+<text x="673.0" y="263.57" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#fde68a" text-anchor="middle">— honest generalization</text>
+<path d="M 673.0 150 L 673.0 208" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arw)"/>
+<text x="430.0" y="312" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#64748b" text-anchor="middle">Instructions: 0.682 → 0.898  ·  Tools: 0.863 → 0.938   (held-out validation)</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" width="940" height="400" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="title">Four targets map onto the ChatOptionsOverlay</title>
+<desc id="desc">The four Foundry Agent Optimizer targets — instructions, tool descriptions, model selection, and skills — each map onto a field of a small serializable ChatOptionsOverlay record (Instructions, ToolDescriptions, EnabledTools/ToolChoice, Model, Skills). ToChatOptions() projects the overlay onto a real Microsoft.Extensions.AI ChatOptions that runs on any IChatClient provider; decoding parameters such as temperature and seed are held fixed.</desc>
+<defs>
+<marker id="arw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="arwG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker>
+<marker id="arwR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+</defs>
+<text x="470.0" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#64748b" text-anchor="middle">Four tunable targets → one serializable overlay → a real ChatOptions</text>
+<rect x="44" y="66" width="250" height="62" rx="10" fill="#2563eb" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="58" y="91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">Instructions</text>
+<text x="58" y="110" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#e5edff" text-anchor="start">the system prompt</text>
+<line x1="294" y1="97.0" x2="360" y2="97.0" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="44" y="144" width="250" height="62" rx="10" fill="#059669" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="58" y="169" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">Tool descriptions</text>
+<text x="58" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#e5edff" text-anchor="start">how tools are described</text>
+<line x1="294" y1="175.0" x2="360" y2="175.0" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="44" y="222" width="250" height="62" rx="10" fill="#b45309" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="58" y="247" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">Model selection</text>
+<text x="58" y="266" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#e5edff" text-anchor="start">quality-vs-tokens pick</text>
+<line x1="294" y1="253.0" x2="360" y2="253.0" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="44" y="300" width="250" height="62" rx="10" fill="#7c3aed" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="58" y="325" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">Skills</text>
+<text x="58" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#e5edff" text-anchor="start">reusable prompt fragments</text>
+<line x1="294" y1="331.0" x2="360" y2="331.0" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<text x="169.0" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#64748b" text-anchor="middle">the four Foundry Agent Optimizer targets</text>
+<rect x="360" y="66" width="250" height="300" rx="12" fill="#334155" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="485.0" y="94" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">ChatOptionsOverlay</text>
+<text x="485.0" y="111" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="middle">a small JSON record you can</text>
+<text x="485.0" y="125" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="middle">diff, review, and re-load</text>
+<rect x="376" y="144" width="218" height="26" rx="7" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="485.0" y="160.91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1e293b" text-anchor="middle">Instructions</text>
+<rect x="376" y="178" width="218" height="26" rx="7" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="485.0" y="194.91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1e293b" text-anchor="middle">ToolDescriptions{}</text>
+<rect x="376" y="212" width="218" height="26" rx="7" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="485.0" y="228.91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1e293b" text-anchor="middle">EnabledTools[] / ToolChoice</text>
+<rect x="376" y="246" width="218" height="26" rx="7" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="485.0" y="262.91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1e293b" text-anchor="middle">Model</text>
+<rect x="376" y="280" width="218" height="26" rx="7" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="485.0" y="296.91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1e293b" text-anchor="middle">Skills[] — desc + body</text>
+<text x="485.0" y="352" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#cbd5e1" text-anchor="middle">decoding (temp, seed) held fixed</text>
+<line x1="610" y1="216.0" x2="700" y2="216.0" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="700" y="182.0" width="180" height="68" rx="10" fill="#4f46e5" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="790.0" y="205.59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">ToChatOptions()</text>
+<text x="790.0" y="219.57" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#e5edff" text-anchor="middle">project onto a real</text>
+<text x="790.0" y="234.57" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#e5edff" text-anchor="middle">Microsoft.Extensions.AI</text>
+<line x1="790" y1="250.0" x2="790" y2="316" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="700" y="316" width="180" height="44" rx="10" fill="#0891b2" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="790.0" y="342.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">IChatClient — any provider</text>
+<text x="790" y="378" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#64748b" text-anchor="middle">runtime = a plain IChatClient + overlay</text>
+</svg>

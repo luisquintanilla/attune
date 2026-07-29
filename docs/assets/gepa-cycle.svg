@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="title">The GEPA optimization cycle</title>
+<desc id="desc">A four-step cycle: reflect on failing traces to produce per-component textual feedback; mutate exactly one component of the overlay; evaluate the new candidate on the held-in training split with the composite rubric; select it if it beats its parent and add it to a Pareto population. A side panel shows the Pareto population, which keeps per-instance winners (not just the best average) so parent sampling preserves diversity and escapes local optima.</desc>
+<defs>
+<marker id="arw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="arwG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker>
+<marker id="arwR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+</defs>
+<text x="500.0" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#64748b" text-anchor="middle">GEPA in miniature — reflect · mutate · evaluate · select</text>
+<text x="500.0" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#64748b" text-anchor="middle" font-style="italic">one candidate = the whole overlay; each step rewrites ONE component at a time</text>
+<rect x="40" y="82" width="200" height="96" rx="10" fill="#7c3aed" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="140.0" y="119.44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">REFLECT</text>
+<text x="140.0" y="133.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#eef2ff" text-anchor="middle">read the failing traces →</text>
+<text x="140.0" y="149.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#eef2ff" text-anchor="middle">per-component textual feedback</text>
+<rect x="280" y="82" width="200" height="96" rx="10" fill="#059669" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="380.0" y="119.44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">MUTATE</text>
+<text x="380.0" y="133.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#eef2ff" text-anchor="middle">rewrite exactly ONE</text>
+<text x="380.0" y="149.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#eef2ff" text-anchor="middle">overlay component (Set)</text>
+<rect x="520" y="82" width="200" height="96" rx="10" fill="#2563eb" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="620.0" y="119.44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">EVALUATE</text>
+<text x="620.0" y="133.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#eef2ff" text-anchor="middle">score the candidate on</text>
+<text x="620.0" y="149.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#eef2ff" text-anchor="middle">the TRAIN split (composite)</text>
+<rect x="760" y="82" width="200" height="96" rx="10" fill="#b45309" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="860.0" y="119.44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">SELECT</text>
+<text x="860.0" y="133.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#eef2ff" text-anchor="middle">keep it if it beats the parent</text>
+<text x="860.0" y="149.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#eef2ff" text-anchor="middle">→ add to the population</text>
+<line x1="240" y1="130.0" x2="280" y2="130.0" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<line x1="480" y1="130.0" x2="520" y2="130.0" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<line x1="720" y1="130.0" x2="760" y2="130.0" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="280" y="250" width="440" height="120" rx="12" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="500.0" y="276" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e293b" text-anchor="middle">Pareto population</text>
+<text x="500.0" y="296" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="middle">keep each instance's winner — not just the best average — so parent</text>
+<text x="500.0" y="311" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="middle">diversity keeps the search from getting stuck in a local optimum</text>
+<circle cx="430" cy="342" r="6" fill="#059669"/>
+<circle cx="480" cy="328" r="6" fill="#7c3aed"/>
+<circle cx="530" cy="346" r="6" fill="#2563eb"/>
+<circle cx="580" cy="330" r="6" fill="#b45309"/>
+<circle cx="465" cy="354" r="6" fill="#94a3b8"/>
+<circle cx="550" cy="356" r="6" fill="#94a3b8"/>
+<path d="M 860.0 178 L 860.0 290 L 720 290" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arw)"/>
+<text x="872.0" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="start">add the winner</text>
+<path d="M 280 290 L 140.0 290 L 140.0 178" fill="none" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arw)"/>
+<text x="128.0" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0891b2" text-anchor="end">sample a parent</text>
+</svg>

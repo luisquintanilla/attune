@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="1000" height="380" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="title">The Attune optimization loop</title>
+<desc id="desc">A four-stage cycle — observe, evaluate, optimize, deploy — that all runs over a single IChatClient. Observe uses Microsoft.Extensions.AI logging and OpenTelemetry middleware; evaluate uses Microsoft.Extensions.AI.Evaluation; optimize is the GEPA reflect-mutate-evaluate-select loop; deploy applies the overlay and exports Foundry agent configs. An arrow returns from deploy to observe: it is a loop, not a one-shot.</desc>
+<defs>
+<marker id="arw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="arwG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker>
+<marker id="arwR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+</defs>
+<text x="500.0" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#64748b" text-anchor="middle">The optimization loop — four legs over one IChatClient</text>
+<rect x="40" y="78" width="200" height="108" rx="10" fill="#2563eb" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="140.0" y="120.78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">OBSERVE</text>
+<text x="140.0" y="135.91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e5edff" text-anchor="middle">UseLogging / OpenTelemetry</text>
+<text x="140.0" y="152.91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e5edff" text-anchor="middle">traces, tokens, latency</text>
+<rect x="88.0" y="170" width="104" height="20" rx="10" fill="#ffffff" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="140.0" y="183.57" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">samples 02 · 08</text>
+<rect x="280" y="78" width="200" height="108" rx="10" fill="#7c3aed" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="380.0" y="120.78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">EVALUATE</text>
+<text x="380.0" y="135.91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e5edff" text-anchor="middle">MEAI.Evaluation</text>
+<text x="380.0" y="152.91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e5edff" text-anchor="middle">judge + composite rubric</text>
+<rect x="328.0" y="170" width="104" height="20" rx="10" fill="#ffffff" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="380.0" y="183.57" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#7c3aed" text-anchor="middle">samples 03–05</text>
+<rect x="520" y="78" width="200" height="108" rx="10" fill="#059669" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="620.0" y="120.78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">OPTIMIZE</text>
+<text x="620.0" y="135.91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e5edff" text-anchor="middle">GEPA loop: reflect →</text>
+<text x="620.0" y="152.91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e5edff" text-anchor="middle">mutate → eval → select</text>
+<rect x="568.0" y="170" width="104" height="20" rx="10" fill="#ffffff" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="620.0" y="183.57" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#059669" text-anchor="middle">sample 12</text>
+<rect x="760" y="78" width="200" height="108" rx="10" fill="#b45309" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="860.0" y="120.78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">DEPLOY</text>
+<text x="860.0" y="135.91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e5edff" text-anchor="middle">apply overlay ·</text>
+<text x="860.0" y="152.91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e5edff" text-anchor="middle">Foundry config export</text>
+<rect x="808.0" y="170" width="104" height="20" rx="10" fill="#ffffff" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="860.0" y="183.57" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">samples 06 · 11</text>
+<line x1="240" y1="132.0" x2="280" y2="132.0" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<line x1="480" y1="132.0" x2="520" y2="132.0" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<line x1="720" y1="132.0" x2="760" y2="132.0" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<path d="M 860.0 186 L 860.0 232 L 140.0 232 L 140.0 186" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arw)"/>
+<text x="500.0" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#64748b" text-anchor="middle" font-style="italic">…then measure again: optimization is a loop, not a one-shot</text>
+<rect x="40" y="48" width="920" height="20" rx="10" fill="#334155" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="500.0" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0" text-anchor="middle">one IChatClient (Microsoft.Extensions.AI) — provider-agnostic anchor</text>
+</svg>

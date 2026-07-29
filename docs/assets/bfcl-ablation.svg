@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" width="940" height="430" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="title">The BFCL native-versus-opaque ablation</title>
+<desc id="desc">A controlled ablation on a Berkeley Function-Calling Leaderboard slice. Both arms share the same questions and ground truth and differ only in the tool name channel. In the native arm, self-describing names like math_triangle_area_heron let a capable model pick the right tool from the name alone, so the tool axis saturates at ceiling (about 1.00 to 1.00) and description-tuning is a no-op. In the opaque arm, names are remapped to uninformative ids (fn_01 to fn_13) so only the description carries signal; the reflective loop rewrites the descriptions and the tool score moves from about 0.14 to 0.62.</desc>
+<defs>
+<marker id="arw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="arwG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker>
+<marker id="arwR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+</defs>
+<text x="470.0" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#64748b" text-anchor="middle">A controlled ablation — when does tuning tool descriptions help?</text>
+<text x="470.0" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#64748b" text-anchor="middle" font-style="italic">same BFCL questions &amp; ground truth; only the tool NAME channel differs</text>
+<rect x="40" y="78" width="400" height="300" rx="12" fill="#f1f5f9" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="40" y="78" width="400" height="40" rx="12" fill="#b45309" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="240.0" y="103" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff" text-anchor="middle">NATIVE arm — self-describing names</text>
+<rect x="60" y="132" width="360" height="34" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1.0"/>
+<text x="240.0" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">math_triangle_area_heron</text>
+<text x="240.0" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">the name alone is enough to pick the tool,</text>
+<text x="240.0" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">so the axis SATURATES — no headroom</text>
+<line x1="100" y1="230" x2="100" y2="320" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="100" y1="320" x2="380" y2="320" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+<text x="92" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#64748b" text-anchor="end">1.0</text>
+<text x="92" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#64748b" text-anchor="end">0</text>
+<rect x="150" y="230.0" width="72" height="90.0" rx="4" fill="#94a3b8" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="186" y="224.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">1.00</text>
+<text x="186" y="336" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#334155" text-anchor="middle">baseline</text>
+<rect x="280" y="230.0" width="72" height="90.0" rx="4" fill="#b45309" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="316" y="224.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">1.00</text>
+<text x="316" y="336" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#334155" text-anchor="middle">optimized</text>
+<text x="240.0" y="360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">no-op: 1.00 → 1.00  (nothing to learn)</text>
+<rect x="500" y="78" width="400" height="300" rx="12" fill="#f1f5f9" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="500" y="78" width="400" height="40" rx="12" fill="#059669" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="700.0" y="103" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff" text-anchor="middle">OPAQUE arm — uninformative ids</text>
+<rect x="520" y="132" width="360" height="34" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1.0"/>
+<text x="700.0" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">fn_01 … fn_13</text>
+<text x="700.0" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">only the DESCRIPTION carries signal, so the</text>
+<text x="700.0" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">reflective loop has real headroom to move</text>
+<line x1="560" y1="230" x2="560" y2="320" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="560" y1="320" x2="840" y2="320" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+<text x="552" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#64748b" text-anchor="end">1.0</text>
+<text x="552" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#64748b" text-anchor="end">0</text>
+<rect x="610" y="307.4" width="72" height="12.600000000000001" rx="4" fill="#94a3b8" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="646" y="301.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">0.14</text>
+<text x="646" y="336" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#334155" text-anchor="middle">baseline</text>
+<rect x="740" y="264.2" width="72" height="55.8" rx="4" fill="#059669" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="776" y="258.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">0.62</text>
+<text x="776" y="336" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#334155" text-anchor="middle">optimized</text>
+<text x="700.0" y="360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#059669" text-anchor="middle">moves: 0.14 → 0.62  (learned to disambiguate)</text>
+</svg>

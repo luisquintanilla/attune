@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="940" height="440" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="title">The composite evaluation rubric</title>
+<desc id="desc">Evaluation is the signal the optimizer maximizes. When a task has a reference answer, the answer score sums Equivalence (the primary signal), F1, a required [context] citation, and a small latency term, with a Groundedness guardrail that only subtracts when an answer drifts off the supplied context. That answer score feeds a unified composite in the zero-to-one range: a weighted mean over the objectives that apply to each task (Answer, Tool, Skill, and a Tokens cost proxy). Some evaluators are deterministic and offline; others are LLM-as-judge from Microsoft.Extensions.AI.Evaluation.</desc>
+<defs>
+<marker id="arw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="arwG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker>
+<marker id="arwR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+</defs>
+<text x="470.0" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#64748b" text-anchor="middle">Evaluation is the engine — what the optimizer actually maximizes</text>
+<rect x="44" y="60" width="470" height="196" rx="12" fill="#f1f5f9" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="279.0" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1e293b" text-anchor="middle">Answer score  (when a reference answer exists)</text>
+<rect x="60" y="102" width="150" height="24" rx="7" fill="#059669" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="68" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="start">Equivalence</text>
+<text x="222" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">answer vs reference — primary signal</text>
+<text x="216" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#64748b" text-anchor="middle">+</text>
+<rect x="60" y="132" width="150" height="24" rx="7" fill="#2563eb" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="68" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="start">F1</text>
+<text x="222" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">token overlap with the reference</text>
+<text x="216" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#64748b" text-anchor="middle">+</text>
+<rect x="60" y="162" width="150" height="24" rx="7" fill="#4f46e5" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="68" y="178" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="start">[context] citation</text>
+<text x="222" y="178" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">did it cite the grounding?</text>
+<text x="216" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#64748b" text-anchor="middle">+</text>
+<rect x="60" y="192" width="150" height="24" rx="7" fill="#0891b2" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="68" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="start">latency</text>
+<text x="222" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">small term — faster is better</text>
+<rect x="60" y="230" width="438" height="22" rx="7" fill="#fee2e2" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="279.0" y="245" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991b1b" text-anchor="middle">− Groundedness guardrail: subtracts only when an answer drifts off-context</text>
+<rect x="560" y="60" width="340" height="168" rx="12" fill="#334155" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="730.0" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">Unified composite ∈ [0, 1]</text>
+<text x="730.0" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="middle">weighted mean over the objectives</text>
+<text x="730.0" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="middle">that apply to each task</text>
+<rect x="578" y="130" width="12" height="12" rx="3" fill="#059669" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="598" y="141" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0" text-anchor="start">Answer</text>
+<rect x="578" y="154" width="12" height="12" rx="3" fill="#2563eb" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="598" y="165" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0" text-anchor="start">Tool  (right tool? 1/0)</text>
+<rect x="578" y="178" width="12" height="12" rx="3" fill="#7c3aed" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="598" y="189" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0" text-anchor="start">Skill  (right skill fired? 1/0)</text>
+<rect x="578" y="202" width="12" height="12" rx="3" fill="#b45309" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="598" y="213" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0" text-anchor="start">Tokens  (cost proxy — fewer is better)</text>
+<line x1="514" y1="158.0" x2="560" y2="144.0" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<text x="537.0" y="150.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">feeds</text>
+<rect x="44" y="280" width="856" height="132" rx="12" fill="#f1f5f9" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="72" y="306" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1e293b" text-anchor="start">Two kinds of evaluator, on purpose</text>
+<rect x="72" y="322" width="370" height="32" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1.0"/>
+<text x="88" y="342" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">Deterministic — expected-tool / skill checks, [context] citation,</text>
+<rect x="72" y="362" width="370" height="32" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1.0"/>
+<text x="88" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">token count.  Cheap, offline, exactly reproducible.</text>
+<rect x="490" y="322" width="386" height="32" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1.0"/>
+<text x="506" y="342" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">LLM-as-judge — Equivalence, F1, Groundedness from</text>
+<rect x="490" y="362" width="386" height="32" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1.0"/>
+<text x="506" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">Microsoft.Extensions.AI.Evaluation, scored by a judge client.</text>
+</svg>

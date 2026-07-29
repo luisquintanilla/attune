@@ -6,6 +6,38 @@ Attune is a local .NET spike for reflectively optimizing an `IChatClient` `ChatO
 
 This is an experiment, not a supported package.
 
+## New to prompt optimization? Start here
+
+If "reflectively optimizing an `IChatClient` overlay" doesn't mean much yet, that's exactly the reason
+to read **[docs/concepts.md](docs/concepts.md)** first. It teaches the *why* and the *how* from scratch
+— the problem, GEPA, evaluation hygiene, and the design rationale — with a diagram per idea. Then climb
+the **[learning path](docs/learning-path.md)**, an offline-first tour of the samples.
+
+**The 30-second mental model.** A language model's behavior is a function of a few *text* decision
+variables: its **instructions**, its **tool descriptions**, its **model**, and its reusable **skills**
+— the four [Foundry Agent Optimizer](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview#optimization-targets)
+targets. Attune packs those into one serializable `ChatOptionsOverlay`, then runs a small **observe →
+evaluate → optimize → deploy** loop that rewrites the overlay from evaluation feedback and reports the
+winner on held-out data. The optimized overlay is a plain artifact you can diff in a PR and ship.
+
+![The Attune optimization loop around one IChatClient: observe with Microsoft.Extensions.AI logging and
+OpenTelemetry middleware, evaluate with Microsoft.Extensions.AI.Evaluation on a held-out split, optimize
+with the GEPA reflect-mutate-evaluate-select loop that rewrites the overlay, and deploy by applying the
+overlay to a live client and exporting Foundry configs — then measure again.](docs/assets/loop.svg)
+
+Every leg of that loop is a sample you can run:
+
+| Loop leg | What it does | Samples |
+| --- | --- | --- |
+| **Observe** | capture traces, tokens, the message trajectory | 02 (logging), 08 (OpenTelemetry) |
+| **Evaluate** | turn responses into scores on a held-out split | 03 (custom evaluators), 04 / 05 (per-target) |
+| **Optimize** | reflect on failures, rewrite the overlay | the GEPA loop; 12 (unified) |
+| **Deploy** | apply the winning overlay | 06 (live client), 11 (Foundry export) |
+
+**Docs:** [concepts.md](docs/concepts.md) (the why + the how) · [learning-path.md](docs/learning-path.md)
+(samples as a tutorial ladder) · [methodology-bfcl.md](docs/methodology-bfcl.md) (the benchmark
+ablation) · [samples/README.md](samples/README.md) (the sample index).
+
 ## Prerequisites
 
 - .NET 10 SDK
@@ -42,7 +74,7 @@ Run it from the repository root: it optimizes instructions, tool descriptions, a
 
 ## Samples
 
-The [`samples/`](samples/README.md) directory holds focused, standalone .NET 10 file-based apps — four **offline** (no Azure) samples and seven **live** ones — each showcasing one feature, from the overlay artifact through the four optimization targets, unified optimization, and a Foundry `.agent_configs/` export. See [`samples/README.md`](samples/README.md) for the index and run commands.
+The [`samples/`](samples/README.md) directory holds focused, standalone .NET 10 file-based apps — four **offline** (no Azure) samples and nine **live** ones — each showcasing one feature, from the overlay artifact through the four optimization targets, unified optimization, a Foundry `.agent_configs/` export, and a two-arm BFCL benchmark ablation. See [`samples/README.md`](samples/README.md) for the index and run commands.
 
 ## Optimization targets
 

@@ -8,8 +8,9 @@ root**:
 dotnet run samples/01-overlay-roundtrip.cs
 ```
 
-Samples 01–03 are **offline** and need no cloud access. Samples 04–10 and 12 are
-**live** and call Azure OpenAI. Sample 11 is **offline** as well.
+Samples 01–03 and 11 are **offline** and need no cloud access (four total). Samples
+04–10 and 12–14 are **live** and call Azure OpenAI (nine total). There is no sample 07
+— the number is intentionally unused, not missing.
 
 | # | Sample | What it shows | Needs Azure? |
 | --- | --- | --- | :---: |
@@ -24,8 +25,10 @@ Samples 01–03 are **offline** and need no cloud access. Samples 04–10 and 12
 | 10 | `10-skill-optimization.cs` | Target 4: optimize reusable **skills** — improve a weak skill body and **discover** a brand-new skill — with progressive-disclosure activation | Yes |
 | 11 | `11-foundry-config-export.cs` | Project one overlay (all four targets) into Foundry's `.agent_configs/<agent>/` layout — `metadata.yaml` + `instructions.md` + `tools.json` + `skills/<name>/SKILL.md` | No |
 | 12 | `12-full-optimization.cs` | Unified all-in-one optimization (mini-GEPA): optimizes instructions + tool descriptions + skills together over ONE dataset with ONE multi-objective rubric, then a separate model sweep — writing ONE `optimized.json` + ONE `scoreboard.md`. LIVE (needs Azure OpenAI); run from repo root: `dotnet run samples/12-full-optimization.cs` | Yes |
+| 13 | `13-bfcl-tool-selection.cs` | Tool axis on a curated **[BFCL](https://gorilla.cs.berkeley.edu/leaderboard.html)** slice with native self-describing names — reuses the mini-GEPA optimizer/harness. The axis **saturates** (names alone select correctly), so description-tuning is a near no-op — a *finding*, not a bug | Yes |
+| 14 | `14-bfcl-tool-selection-opaque.cs` | The **ablation**: the same BFCL slice with every tool renamed to an opaque `fn_NN` id, so the description is the only selection signal — the tool score moves (≈ 0.14 → 0.62). Pair with 13; see [`docs/methodology-bfcl.md`](../docs/methodology-bfcl.md) | Yes |
 
-## Prerequisites for the live samples (04–10, 12)
+## Prerequisites for the live samples (04–10, 12–14)
 
 - **.NET 10 SDK**
 - **`az login`** — authentication uses `DefaultAzureCredential`
@@ -56,4 +59,12 @@ the repository root too.
 
 Sample 11 is **offline** and self-contained: it writes a Foundry `.agent_configs/` tree to a
 temp directory, prints it, and cleans up. Run it from anywhere.
+
+Samples 13 and 14 are a matched **BFCL** pair — the same curated slice and questions, differing
+only in the tool *name* channel (native self-describing names vs. opaque `fn_NN` ids). They read
+the committed `bfcl-tools.json` / `bfcl-scenarios.json` (and the `bfcl-opaque-*` variants) at the
+repository root, so run them from there. Run both and compare; that comparison is the lesson. See
+[`docs/methodology-bfcl.md`](../docs/methodology-bfcl.md) for the ablation and
+[`../bfcl-slice-provenance.md`](../bfcl-slice-provenance.md) for attribution, the `fn_NN` → native
+legend, and the reproducible fetch.
 
