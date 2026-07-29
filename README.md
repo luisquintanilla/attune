@@ -2,7 +2,7 @@
 
 ## What it is
 
-Attune is a local .NET spike for reflectively optimizing an `IChatClient` `ChatOptions` overlay. It runs candidate overlays against local scenarios and scores them with Microsoft.Extensions.AI.Evaluation. It covers the same four optimization *targets* as Microsoft Foundry's Agent Optimizer — **instructions, tools, model selection, and skills** — in a small, standalone, file-based form.
+Attune is a local .NET spike for reflectively optimizing an `IChatClient` `ChatOptions` overlay. It runs candidate overlays against local scenarios and scores them with Microsoft.Extensions.AI.Evaluation. It optimizes four axes of the overlay — **instructions, tool descriptions, model selection, and skills** — in a small, standalone, file-based form. Those axes are analogous to the ones Microsoft Foundry's Agent Optimizer tunes.
 
 This is an experiment, not a supported package.
 
@@ -15,8 +15,8 @@ the **[learning path](docs/learning-path.md)**, an offline-first tour of the sam
 
 **The 30-second mental model.** A language model's behavior is a function of a few *text* decision
 variables: its **instructions**, its **tool descriptions**, its **model**, and its reusable **skills**
-— the four [Foundry Agent Optimizer](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview#optimization-targets)
-targets. Attune packs those into one serializable `ChatOptionsOverlay`, then runs a small **observe →
+— the four axes Attune optimizes, analogous to those Azure AI Foundry's [Agent Optimizer](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview#optimization-targets)
+tunes. Attune packs those into one serializable `ChatOptionsOverlay`, then runs a small **observe →
 evaluate → optimize → deploy** loop that rewrites the overlay from evaluation feedback and reports the
 winner on held-out data. The optimized overlay is a plain artifact you can diff in a PR and ship.
 
@@ -78,7 +78,7 @@ The [`samples/`](samples/README.md) directory holds focused, standalone .NET 10 
 
 ## Optimization targets
 
-Attune covers the four optimization *targets* that Microsoft Foundry's [Agent Optimizer](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview#optimization-targets) exposes, mapped onto a serializable `ChatOptionsOverlay`:
+Attune optimizes four axes of the overlay — analogous to the targets Microsoft Foundry's [Agent Optimizer](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview#optimization-targets) tunes — each mapped onto a serializable `ChatOptionsOverlay`:
 
 | Foundry target | Foundry config | Attune | Sample |
 | --- | --- | --- | --- |

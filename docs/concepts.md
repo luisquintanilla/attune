@@ -13,7 +13,7 @@ plain language, before you touch any code. You do not need an Azure account to f
 - The design choices that make the result reviewable, reproducible, and provider-agnostic.
 
 > **A note on scope.** Attune is a small, standalone .NET spike — a *teaching testbed*, not a
-> supported package. It deliberately mirrors [Azure AI Foundry's **Agent
+> supported package. It is inspired by [Azure AI Foundry's **Agent
 > Optimizer**](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview)
 > so the concepts you learn here transfer directly to that product.
 
@@ -50,14 +50,14 @@ Here's the whole idea in one line:
 > **behavior = f( instructions, tool descriptions, model, skills )**
 
 Each of those four inputs is a **decision variable** — something you can change to steer the
-model — and each is exactly one of the four **optimization targets** that Foundry's Agent Optimizer
-exposes. Attune gathers all four into a single, serializable record called a **`ChatOptionsOverlay`**:
+model — and together they're the four **axes Attune optimizes** (analogous to those Azure AI Foundry's
+Agent Optimizer tunes). Attune gathers all four into a single, serializable record called a **`ChatOptionsOverlay`**:
 
-![Four targets — instructions, tool descriptions, model selection, and skills — map onto fields of a
+![Four axes — instructions, tool descriptions, model selection, and skills — map onto fields of a
 ChatOptionsOverlay record, which ToChatOptions() projects onto a real Microsoft.Extensions.AI
 ChatOptions that runs on any IChatClient provider.](assets/overlay-targets.svg)
 
-*The four targets map onto fields of one small record; `ToChatOptions()` turns it into a real
+*The four axes map onto fields of one small record; `ToChatOptions()` turns it into a real
 `ChatOptions` you can run on any provider.*
 
 | Target (Foundry's name) | What you're tuning | Overlay field |
@@ -287,8 +287,8 @@ grow without bound.
 - **Overlay (`ChatOptionsOverlay`)** — a small, serializable record of the four decision variables
   (instructions, tool descriptions, model, skills). `ToChatOptions()` projects it onto a real
   `ChatOptions`. The reviewable artifact the optimizer produces.
-- **Decision variable / target** — one tunable input to model behavior; Attune's four are Foundry's
-  four Agent Optimizer targets.
+- **Decision variable / axis** — one tunable input to model behavior; Attune's four axes are
+  analogous to those Azure AI Foundry's Agent Optimizer tunes.
 - **GEPA (Genetic-Pareto)** — an optimizer that reflects on failing traces in natural language,
   mutates one component, and keeps a Pareto population of candidates.
 - **Reflect / mutate / evaluate / select** — the four steps of the GEPA loop.
@@ -316,9 +316,9 @@ grow without bound.
 - [`gepa-ai/gepa` — reference implementation](https://github.com/gepa-ai/gepa)
 - [DSPy](https://dspy.ai) and [`dspy.GEPA` optimizer docs](https://dspy.ai/api/optimizers/GEPA/overview/)
 
-**Azure AI Foundry — Agent Optimizer** (what Attune mirrors)
+**Azure AI Foundry — Agent Optimizer** (the analogous Azure feature)
 - [Agent Optimizer overview (preview)](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview)
-- [How-to: optimize the four targets](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/optimize-agent-targets)
+- [How-to: optimize agents with Agent Optimizer](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/optimize-agent-targets)
 
 **Microsoft.Extensions.AI**
 - [`IChatClient` conceptual doc](https://learn.microsoft.com/en-us/dotnet/ai/ichatclient)

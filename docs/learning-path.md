@@ -83,7 +83,7 @@ the vocabulary (overlay, composite, GEPA, progressive disclosure) it teaches.
 - **Learn:** project one overlay (all four targets) into Azure AI Foundry's `.agent_configs/<agent>/`
   layout — `metadata.yaml` + `instructions.md` + `tools.json` + `skills/<name>/SKILL.md`.
 - **Why it matters:** it makes the Attune-to-Foundry mapping concrete, and it's **offline** — a
-  zero-setup way to see how the four targets land in the product Attune mirrors.
+  zero-setup way to see how the four axes land in Azure AI Foundry (the analogous product).
 - **Notice:** each overlay field maps to exactly one Foundry file. The overlay *is* the config, in a
   different shape.
 
