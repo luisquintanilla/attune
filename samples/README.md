@@ -8,9 +8,9 @@ root**:
 dotnet run samples/01-overlay-roundtrip.cs
 ```
 
-Samples 01–03 and 11 are **offline** and need no cloud access (four total). Samples
-04–10 and 12–14 are **live** and call Azure OpenAI (nine total). There is no sample 07
-— the number is intentionally unused, not missing.
+Samples 01–03, 11, 15, and 16 are **offline** and need no cloud access (six total).
+Samples 04–10, 12–14, and 17 are **live** and call Azure OpenAI (ten total). There is no
+sample 07 — the number is intentionally unused, not missing.
 
 | # | Sample | What it shows | Needs Azure? |
 | --- | --- | --- | :---: |
@@ -27,8 +27,11 @@ Samples 01–03 and 11 are **offline** and need no cloud access (four total). Sa
 | 12 | `12-full-optimization.cs` | Unified all-in-one optimization (mini-GEPA): optimizes instructions + tool descriptions + skills together over ONE dataset with ONE multi-objective rubric, then a separate model sweep — writing ONE `optimized.json` + ONE `scoreboard.md`. LIVE (needs Azure OpenAI); run from repo root: `dotnet run samples/12-full-optimization.cs` | Yes |
 | 13 | `13-bfcl-tool-selection.cs` | Tool axis on a curated **[BFCL](https://gorilla.cs.berkeley.edu/leaderboard.html)** slice with native self-describing names — reuses the mini-GEPA optimizer/harness. The axis **saturates** (names alone select correctly), so description-tuning is a near no-op — a *finding*, not a bug | Yes |
 | 14 | `14-bfcl-tool-selection-opaque.cs` | The **ablation**: the same BFCL slice with every tool renamed to an opaque `fn_NN` id, so the description is the only selection signal — the tool score moves (≈ 0.14 → 0.62). Pair with 13; see [`docs/methodology-bfcl.md`](../docs/methodology-bfcl.md) | Yes |
+| 15 | `15-spec-to-evals.cs` | **Composition (ASSERT plane).** One written intent → a `BehaviorTaxonomy` → a stratified `UnifiedScenario` test-set → a before/after **behavior scorecard** (weak vs. strong agent, 100 % → 0 % violations) with a deterministic stub judge. The ASSERT *shape* re-expressed on `Microsoft.Extensions.AI.Evaluation`. See [`docs/composition.md`](../docs/composition.md) | No |
+| 16 | `16-govern-optimized-overlay.cs` | **Composition (ACS plane).** The same taxonomy drives three ACS surfaces: **scaffold** a validated `manifest.yaml` + `policy.rego`, a **soft** `EvaluateOnly` verdict → demote-only optimizer signal, and a **hard** `AsGuarded` serving path (a denied turn throws). Offline via `StubAgentControlRuntime` | No |
+| 17 | `17-spec-to-governed-loop.cs` | **Composition (full loop).** spec → evals → **measure** → **optimize** (mini-GEPA demoting on ACS `EvaluateOnly`) → **govern** (`AsGuarded`) → **audit** (writes the manifest + overlay + scores). All three planes over one `IChatClient`. LIVE; run from repo root: `dotnet run samples/17-spec-to-governed-loop.cs` | Yes |
 
-## Prerequisites for the live samples (04–10, 12–14)
+## Prerequisites for the live samples (04–10, 12–14, 17)
 
 - **.NET 10 SDK**
 - **`az login`** — authentication uses `DefaultAzureCredential`
@@ -67,4 +70,11 @@ repository root, so run them from there. Run both and compare; that comparison i
 [`docs/methodology-bfcl.md`](../docs/methodology-bfcl.md) for the ablation and
 [`../bfcl-slice-provenance.md`](../bfcl-slice-provenance.md) for attribution, the `fn_NN` → native
 legend, and the reproducible fetch.
+
+Samples 15–17 are the **composition** arc — how Attune sits between **ASSERT** (measure: "is it
+right?") and **ACS** (enforce: "is it allowed?") over one written intent. 15 and 16 are **offline**
+(deterministic stubs; run from anywhere) and 17 is the **live** full loop. 16 and 17 additionally
+reference `Attune.Governance`, which consumes the beta `AgentControlSpecification` .NET SDK; they set
+`JsonSerializerIsReflectionEnabledByDefault=true` because the `AsGuarded` serving path needs it. The
+full write-up is [`docs/composition.md`](../docs/composition.md).
 

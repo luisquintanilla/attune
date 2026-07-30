@@ -320,6 +320,10 @@ grow without bound.
 - [Agent Optimizer overview (preview)](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview)
 - [How-to: optimize agents with Agent Optimizer](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/optimize-agent-targets)
 
+**Composing with ASSERT + ACS** (measure / optimize / govern — see [composition.md](composition.md))
+- ASSERT — [overview](https://responsibleai.github.io/ASSERT/) · [repo](https://github.com/responsibleai/ASSERT) · ["written intent → executable evals"](https://commandline.microsoft.com/assert-written-intent-executable-evals/)
+- ACS — ["Agent Control Specification: runtime governance"](https://commandline.microsoft.com/agent-control-specification-runtime-governance/) · [agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit/blob/main/policy-engine/README.md)
+
 **Microsoft.Extensions.AI**
 - [`IChatClient` conceptual doc](https://learn.microsoft.com/en-us/dotnet/ai/ichatclient)
 - [Microsoft.Extensions.AI overview](https://learn.microsoft.com/en-us/dotnet/ai/microsoft-extensions-ai)

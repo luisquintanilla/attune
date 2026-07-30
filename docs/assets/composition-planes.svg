@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 412" width="1000" height="412" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="title">Three planes over one written intent</title>
+<desc id="desc">A single written behavior intent feeds three planes that all sit over one IChatClient. ASSERT specifies and measures (“is it right?”), re-expressed in .NET on Microsoft.Extensions.AI.Evaluation. Attune optimizes (“can it be better?”), a soft probabilistic mini-GEPA loop. ACS governs and enforces (“is it allowed?”), a hard fail-closed control consumed through the Agent Control Specification .NET SDK. The three planes compose over the same provider-agnostic anchor rather than being collapsed into one.</desc>
+<defs>
+<marker id="arw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="arwG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker>
+<marker id="arwR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+</defs>
+<text x="500.0" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#64748b" text-anchor="middle">Three planes over one written intent</text>
+<text x="500.0" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#64748b" text-anchor="middle" font-style="italic">one intent, three jobs — measured, optimized, and governed</text>
+<rect x="40" y="74" width="920" height="26" rx="10" fill="#334155" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="500.0" y="91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0" text-anchor="middle">one written behavior intent — the spec</text>
+<rect x="40" y="140" width="280" height="150" rx="12" fill="#7c3aed" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="180.0" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">ASSERT</text>
+<text x="180.0" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#e5edff" text-anchor="middle">SPECIFY &amp; MEASURE</text>
+<text x="180.0" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#ffffff" text-anchor="middle" font-style="italic">“is it right?”</text>
+<text x="180.0" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e5edff" text-anchor="middle">measure</text>
+<rect x="102.0" y="254" width="156" height="24" rx="8" fill="#ffffff" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="180.0" y="269.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">re-express in .NET</text>
+<line x1="180.0" y1="100" x2="180.0" y2="138" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<line x1="180.0" y1="290" x2="180.0" y2="328" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="360" y="140" width="280" height="150" rx="12" fill="#059669" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="500.0" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">ATTUNE</text>
+<text x="500.0" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#e5edff" text-anchor="middle">OPTIMIZE</text>
+<text x="500.0" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#ffffff" text-anchor="middle" font-style="italic">“can it be better?”</text>
+<text x="500.0" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e5edff" text-anchor="middle">soft · probabilistic</text>
+<rect x="422.0" y="254" width="156" height="24" rx="8" fill="#ffffff" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="500.0" y="269.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#059669" text-anchor="middle">the mini-GEPA loop</text>
+<line x1="500.0" y1="100" x2="500.0" y2="138" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<line x1="500.0" y1="290" x2="500.0" y2="328" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="680" y="140" width="280" height="150" rx="12" fill="#b45309" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="820.0" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">ACS</text>
+<text x="820.0" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#e5edff" text-anchor="middle">GOVERN &amp; ENFORCE</text>
+<text x="820.0" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#ffffff" text-anchor="middle" font-style="italic">“is it allowed?”</text>
+<text x="820.0" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e5edff" text-anchor="middle">hard · fail-closed</text>
+<rect x="742.0" y="254" width="156" height="24" rx="8" fill="#ffffff" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="820.0" y="269.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">consume the SDK</text>
+<line x1="820.0" y1="100" x2="820.0" y2="138" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<line x1="820.0" y1="290" x2="820.0" y2="328" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="40" y="330" width="920" height="26" rx="10" fill="#334155" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="500.0" y="347" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0" text-anchor="middle">one IChatClient (Microsoft.Extensions.AI) — provider-agnostic anchor</text>
+<text x="500.0" y="384" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#64748b" text-anchor="middle" font-style="italic">the same anchor, three questions — compose the planes, don’t collapse them</text>
+</svg>

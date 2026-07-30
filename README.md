@@ -35,7 +35,8 @@ Every leg of that loop is a sample you can run:
 | **Deploy** | apply the winning overlay | 06 (live client), 11 (Foundry export) |
 
 **Docs:** [concepts.md](docs/concepts.md) (the why + the how) · [learning-path.md](docs/learning-path.md)
-(samples as a tutorial ladder) · [methodology-bfcl.md](docs/methodology-bfcl.md) (the benchmark
+(samples as a tutorial ladder) · [composition.md](docs/composition.md) (composing with ASSERT + ACS —
+measure / optimize / govern) · [methodology-bfcl.md](docs/methodology-bfcl.md) (the benchmark
 ablation) · [samples/README.md](samples/README.md) (the sample index).
 
 ## Prerequisites
@@ -74,7 +75,7 @@ Run it from the repository root: it optimizes instructions, tool descriptions, a
 
 ## Samples
 
-The [`samples/`](samples/README.md) directory holds focused, standalone .NET 10 file-based apps — four **offline** (no Azure) samples and nine **live** ones — each showcasing one feature, from the overlay artifact through the four optimization targets, unified optimization, a Foundry `.agent_configs/` export, and a two-arm BFCL benchmark ablation. See [`samples/README.md`](samples/README.md) for the index and run commands.
+The [`samples/`](samples/README.md) directory holds focused, standalone .NET 10 file-based apps — six **offline** (no Azure) samples and ten **live** ones — each showcasing one feature, from the overlay artifact through the four optimization targets, unified optimization, a Foundry `.agent_configs/` export, a two-arm BFCL benchmark ablation, and the ASSERT + ACS composition arc (samples 15–17; see [composition.md](docs/composition.md)). See [`samples/README.md`](samples/README.md) for the index and run commands.
 
 ## Optimization targets
 

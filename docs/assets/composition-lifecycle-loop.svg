@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 316" width="1000" height="316" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="title">The composition lifecycle loop</title>
+<desc id="desc">A five-stage cycle over one written intent. Spec compiles the intent into a BehaviorTaxonomy (samples 15 and 17). Measure runs the ASSERT-shaped behavior scorecard (sample 15). Optimize runs the mini-GEPA loop, demoting on an ACS EvaluateOnly verdict (sample 17). Govern scaffolds a manifest and enforces it fail-closed with AsGuarded (sample 16). Audit persists the manifest, the optimized overlay, and scores.jsonl (sample 17). An arrow returns from audit to the start: refine the intent and measure again — governance closes the loop.</desc>
+<defs>
+<marker id="arw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="arwG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker>
+<marker id="arwR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+</defs>
+<text x="500.0" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#64748b" text-anchor="middle">The composition lifecycle — spec to audit</text>
+<text x="500.0" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#64748b" text-anchor="middle" font-style="italic">one loop across all three planes</text>
+<rect x="40" y="72" width="922" height="22" rx="10" fill="#334155" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="500.0" y="87" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0" text-anchor="middle">one written intent — compiled once, honored by all three planes</text>
+<rect x="40" y="106" width="170" height="104" rx="10" fill="#7c3aed" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="125.0" y="147.44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">SPEC</text>
+<text x="125.0" y="161.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#e5edff" text-anchor="middle">compile intent →</text>
+<text x="125.0" y="177.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#e5edff" text-anchor="middle">BehaviorTaxonomy</text>
+<rect x="77.0" y="194" width="96" height="20" rx="10" fill="#ffffff" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="125.0" y="207.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#7c3aed" text-anchor="middle">samples 15 · 17</text>
+<rect x="228" y="106" width="170" height="104" rx="10" fill="#4f46e5" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="313.0" y="147.44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">MEASURE</text>
+<text x="313.0" y="161.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#e5edff" text-anchor="middle">behavior scorecard</text>
+<text x="313.0" y="177.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#e5edff" text-anchor="middle">(ASSERT)</text>
+<rect x="265.0" y="194" width="96" height="20" rx="10" fill="#ffffff" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="313.0" y="207.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#4f46e5" text-anchor="middle">sample 15</text>
+<rect x="416" y="106" width="170" height="104" rx="10" fill="#059669" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="501.0" y="147.44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">OPTIMIZE</text>
+<text x="501.0" y="161.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#e5edff" text-anchor="middle">mini-GEPA, demote</text>
+<text x="501.0" y="177.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#e5edff" text-anchor="middle">on ACS EvaluateOnly</text>
+<rect x="453.0" y="194" width="96" height="20" rx="10" fill="#ffffff" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="501.0" y="207.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#059669" text-anchor="middle">sample 17</text>
+<rect x="604" y="106" width="170" height="104" rx="10" fill="#b45309" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="689.0" y="147.44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">GOVERN</text>
+<text x="689.0" y="161.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#e5edff" text-anchor="middle">scaffold + AsGuarded</text>
+<text x="689.0" y="177.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#e5edff" text-anchor="middle">(fail-closed)</text>
+<rect x="641.0" y="194" width="96" height="20" rx="10" fill="#ffffff" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="689.0" y="207.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">sample 16</text>
+<rect x="792" y="106" width="170" height="104" rx="10" fill="#0891b2" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="877.0" y="147.44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">AUDIT</text>
+<text x="877.0" y="161.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#e5edff" text-anchor="middle">manifest · overlay</text>
+<text x="877.0" y="177.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#e5edff" text-anchor="middle">· scores.jsonl</text>
+<rect x="829.0" y="194" width="96" height="20" rx="10" fill="#ffffff" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="877.0" y="207.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0891b2" text-anchor="middle">sample 17</text>
+<line x1="210" y1="158.0" x2="228" y2="158.0" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<line x1="398" y1="158.0" x2="416" y2="158.0" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<line x1="586" y1="158.0" x2="604" y2="158.0" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<line x1="774" y1="158.0" x2="792" y2="158.0" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<path d="M 877.0 210 L 877.0 250 L 125.0 250 L 125.0 210" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arw)"/>
+<text x="500.0" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#64748b" text-anchor="middle" font-style="italic">…then refine the intent and measure again — governance closes the loop</text>
+</svg>
