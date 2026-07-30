@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 448" width="1000" height="448" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="title">The .NET-first composition stack</title>
+<desc id="desc">Three columns of the actual shipped .NET types over one IChatClient. The measure column re-expresses ASSERT’s technique as net-new .NET on Microsoft.Extensions.AI.Evaluation: BehaviorTaxonomy, TaxonomyTestSetGenerator, TaxonomyGroundedEvaluator, TaxonomyScorecard. The optimize column reuses Attune’s existing mini-GEPA loop: ChatOptionsOverlay, UnifiedEvaluationHarness, AttuneGepaOptimizer, OverlayChatClient. The govern column consumes the beta Agent Control Specification SDK: AcsManifestScaffold, AcsVerdictEvaluator, GuardedOverlay via AsGuarded, and a StubAgentControlRuntime for offline tests. The asymmetry: build the measurement technique, consume the control contract.</desc>
+<defs>
+<marker id="arw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="arwG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker>
+<marker id="arwR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+</defs>
+<text x="500.0" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#64748b" text-anchor="middle">The .NET-first composition stack</text>
+<text x="500.0" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#64748b" text-anchor="middle" font-style="italic">re-express ASSERT’s technique; consume ACS’s contract</text>
+<rect x="40" y="78" width="280" height="34" rx="10" fill="#7c3aed" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="180.0" y="99.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">MEASURE — ASSERT, re-expressed</text>
+<rect x="55" y="124" width="250" height="30" rx="8" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="180.0" y="143.08" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">BehaviorTaxonomy</text>
+<line x1="180.0" y1="154" x2="180.0" y2="162" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="55" y="162" width="250" height="30" rx="8" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="180.0" y="181.08" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">TaxonomyTestSetGenerator</text>
+<line x1="180.0" y1="192" x2="180.0" y2="200" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="55" y="200" width="250" height="30" rx="8" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="180.0" y="219.08" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">TaxonomyGroundedEvaluator</text>
+<line x1="180.0" y1="230" x2="180.0" y2="238" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="55" y="238" width="250" height="30" rx="8" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="180.0" y="257.08" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">TaxonomyScorecard</text>
+<text x="180.0" y="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle" font-style="italic">on Microsoft.Extensions.AI.Evaluation</text>
+<rect x="40" y="316" width="280" height="28" rx="8" fill="#7c3aed" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="180.0" y="334.08" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">re-express — net-new .NET</text>
+<line x1="180.0" y1="344" x2="180.0" y2="364" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="360" y="78" width="280" height="34" rx="10" fill="#059669" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="500.0" y="99.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">OPTIMIZE — Attune</text>
+<rect x="375" y="124" width="250" height="30" rx="8" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="500.0" y="143.08" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">ChatOptionsOverlay</text>
+<line x1="500.0" y1="154" x2="500.0" y2="162" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="375" y="162" width="250" height="30" rx="8" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="500.0" y="181.08" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">UnifiedEvaluationHarness</text>
+<line x1="500.0" y1="192" x2="500.0" y2="200" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="375" y="200" width="250" height="30" rx="8" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="500.0" y="219.08" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">AttuneGepaOptimizer</text>
+<line x1="500.0" y1="230" x2="500.0" y2="238" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="375" y="238" width="250" height="30" rx="8" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="500.0" y="257.08" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">OverlayChatClient</text>
+<text x="500.0" y="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle" font-style="italic">the existing mini-GEPA loop</text>
+<rect x="360" y="316" width="280" height="28" rx="8" fill="#059669" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="500.0" y="334.08" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">reuse — the optimizer</text>
+<line x1="500.0" y1="344" x2="500.0" y2="364" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="680" y="78" width="280" height="34" rx="10" fill="#b45309" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="820.0" y="99.25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">GOVERN — ACS, consumed</text>
+<rect x="695" y="124" width="250" height="30" rx="8" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="820.0" y="143.08" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">AcsManifestScaffold</text>
+<line x1="820.0" y1="154" x2="820.0" y2="162" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="695" y="162" width="250" height="30" rx="8" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="820.0" y="181.08" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">AcsVerdictEvaluator</text>
+<line x1="820.0" y1="192" x2="820.0" y2="200" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="695" y="200" width="250" height="30" rx="8" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="820.0" y="219.08" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">GuardedOverlay · AsGuarded</text>
+<line x1="820.0" y1="230" x2="820.0" y2="238" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="695" y="238" width="250" height="30" rx="8" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="820.0" y="257.08" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">StubAgentControlRuntime</text>
+<text x="820.0" y="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle" font-style="italic">on AgentControlSpecification SDK</text>
+<rect x="680" y="316" width="280" height="28" rx="8" fill="#b45309" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="820.0" y="334.08" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">consume — beta ACS SDK</text>
+<line x1="820.0" y1="344" x2="820.0" y2="364" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arw)"/>
+<rect x="40" y="366" width="920" height="26" rx="10" fill="#334155" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<text x="500.0" y="383" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#e2e8f0" text-anchor="middle">one IChatClient — every role is a client (system · judge · reflector · guarded)</text>
+<text x="500.0" y="414" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#64748b" text-anchor="middle" font-style="italic">the substrate is shared; only the front-ends differ</text>
+</svg>

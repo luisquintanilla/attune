@@ -14,9 +14,15 @@ public sealed record UnifiedScenario(
     string? ReferenceAnswer = null,
     string? ExpectedTool = null,
     string? ExpectedSkill = null,
-    string? Split = null)
+    string? Split = null,
+    string? Category = null)
 {
     public bool IsValidation => string.Equals(Split, "validation", StringComparison.OrdinalIgnoreCase);
+
+    // The BehaviorTaxonomy category this task exercises, when it was generated from an ASSERT-shaped
+    // taxonomy. Lets the harness attach the taxonomy-grounded judge per task and lets scorecards and
+    // GEPA feedback group failures by behavior category. Null for hand-written/legacy datasets.
+    public bool HasCategory => !string.IsNullOrWhiteSpace(Category);
 
     // Which objectives this task participates in (drives per-objective sub-scoring + Pareto axes).
     public bool ExpectsAnswer => !string.IsNullOrWhiteSpace(ReferenceAnswer);

@@ -474,10 +474,201 @@ def bfcl():
              "\n".join(b))
 
 
+# --------------------------------------------------------------------------------------
+# 9. Composition: three planes over one written intent (ASSERT · Attune · ACS).
+# --------------------------------------------------------------------------------------
+def comp_planes():
+    W, H = 1000, 412
+    b = []
+    b.append(caption(W / 2, 34, "Three planes over one written intent", 16, "700"))
+    b.append(caption(W / 2, 55, "one intent, three jobs \u2014 measured, optimized, and governed", 12, "500", italic=True))
+    b.append(rrect(40, 74, 920, 26, SLATE, 10))
+    b.append(text(W / 2, 91, "one written behavior intent \u2014 the spec", 12, "#e2e8f0", "middle", "600"))
+    planes = [
+        (VIOLET, "ASSERT", "SPECIFY & MEASURE", "\u201cis it right?\u201d", "measure", "re-express in .NET"),
+        (GREEN,  "ATTUNE", "OPTIMIZE",          "\u201ccan it be better?\u201d", "soft \u00b7 probabilistic", "the mini-GEPA loop"),
+        (AMBER,  "ACS",    "GOVERN & ENFORCE",  "\u201cis it allowed?\u201d", "hard \u00b7 fail-closed", "consume the SDK"),
+    ]
+    xs = [40, 360, 680]
+    pw, py, ph = 280, 140, 150
+    for (fill, head, role, q, nature, chiplbl), x in zip(planes, xs):
+        cx = x + pw / 2
+        b.append(rrect(x, py, pw, ph, fill, 12))
+        b.append(text(cx, py + 30, head, 18, "#ffffff", "middle", "700"))
+        b.append(text(cx, py + 52, role, 12, "#e5edff", "middle", "700"))
+        b.append(text(cx, py + 78, q, 15, "#ffffff", "middle", "400", italic=True))
+        b.append(text(cx, py + 100, nature, 11.5, "#e5edff", "middle", "600"))
+        b.append(chip(cx - 78, py + 114, 156, 24, chiplbl, "#ffffff", fill, 11, 8, "700"))
+        b.append(line(cx, 100, cx, py - 2))
+        b.append(line(cx, py + ph, cx, 328))
+    b.append(rrect(40, 330, 920, 26, SLATE, 10))
+    b.append(text(W / 2, 347, "one IChatClient (Microsoft.Extensions.AI) \u2014 provider-agnostic anchor", 11.5, "#e2e8f0", "middle", "600"))
+    b.append(caption(W / 2, 384, "the same anchor, three questions \u2014 compose the planes, don\u2019t collapse them", 12.5, "500", italic=True))
+    document("composition-planes.svg", W, H,
+             "Three planes over one written intent",
+             "A single written behavior intent feeds three planes that all sit over one IChatClient. ASSERT specifies and "
+             "measures (\u201cis it right?\u201d), re-expressed in .NET on Microsoft.Extensions.AI.Evaluation. Attune optimizes "
+             "(\u201ccan it be better?\u201d), a soft probabilistic mini-GEPA loop. ACS governs and enforces (\u201cis it "
+             "allowed?\u201d), a hard fail-closed control consumed through the Agent Control Specification .NET SDK. The three "
+             "planes compose over the same provider-agnostic anchor rather than being collapsed into one.",
+             "\n".join(b))
+
+
+# --------------------------------------------------------------------------------------
+# 10. The .NET-first composition stack (the actual shipped types) + the asymmetry.
+# --------------------------------------------------------------------------------------
+def comp_stack():
+    W, H = 1000, 448
+    b = []
+    b.append(caption(W / 2, 34, "The .NET-first composition stack", 16, "700"))
+    b.append(caption(W / 2, 55, "re-express ASSERT\u2019s technique; consume ACS\u2019s contract", 12, "500", italic=True))
+    cols = [
+        (VIOLET, "MEASURE \u2014 ASSERT, re-expressed",
+         ["BehaviorTaxonomy", "TaxonomyTestSetGenerator", "TaxonomyGroundedEvaluator", "TaxonomyScorecard"],
+         "on Microsoft.Extensions.AI.Evaluation", "re-express \u2014 net-new .NET"),
+        (GREEN, "OPTIMIZE \u2014 Attune",
+         ["ChatOptionsOverlay", "UnifiedEvaluationHarness", "AttuneGepaOptimizer", "OverlayChatClient"],
+         "the existing mini-GEPA loop", "reuse \u2014 the optimizer"),
+        (AMBER, "GOVERN \u2014 ACS, consumed",
+         ["AcsManifestScaffold", "AcsVerdictEvaluator", "GuardedOverlay \u00b7 AsGuarded", "StubAgentControlRuntime"],
+         "on AgentControlSpecification SDK", "consume \u2014 beta ACS SDK"),
+    ]
+    xs = [40, 360, 680]
+    cw = 280
+    for (fill, header, items, note, stance), x in zip(cols, xs):
+        cx = x + cw / 2
+        b.append(box(x, 78, cw, 34, [header], fill, size=12.5, weight="700"))
+        for i, name in enumerate(items):
+            cy = 124 + i * 38
+            b.append(chip(x + 15, cy, cw - 30, 30, name, CHIP, CHIP_TEXT, 12, 8, "600"))
+            if i < len(items) - 1:
+                b.append(line(cx, cy + 30, cx, cy + 38, CONN, 1.8))
+        b.append(caption(cx, 300, note, 10.5, "600", italic=True))
+        b.append(chip(x, 316, cw, 28, stance, fill, "#ffffff", 12, 8, "700"))
+        b.append(line(cx, 344, cx, 364))
+    b.append(rrect(40, 366, 920, 26, SLATE, 10))
+    b.append(text(W / 2, 383, "one IChatClient \u2014 every role is a client (system \u00b7 judge \u00b7 reflector \u00b7 guarded)", 11, "#e2e8f0", "middle", "600"))
+    b.append(caption(W / 2, 414, "the substrate is shared; only the front-ends differ", 12, "500", italic=True))
+    document("composition-dotnet-stack.svg", W, H,
+             "The .NET-first composition stack",
+             "Three columns of the actual shipped .NET types over one IChatClient. The measure column re-expresses ASSERT\u2019s "
+             "technique as net-new .NET on Microsoft.Extensions.AI.Evaluation: BehaviorTaxonomy, TaxonomyTestSetGenerator, "
+             "TaxonomyGroundedEvaluator, TaxonomyScorecard. The optimize column reuses Attune\u2019s existing mini-GEPA loop: "
+             "ChatOptionsOverlay, UnifiedEvaluationHarness, AttuneGepaOptimizer, OverlayChatClient. The govern column consumes "
+             "the beta Agent Control Specification SDK: AcsManifestScaffold, AcsVerdictEvaluator, GuardedOverlay via AsGuarded, "
+             "and a StubAgentControlRuntime for offline tests. The asymmetry: build the measurement technique, consume the "
+             "control contract.",
+             "\n".join(b))
+
+
+# --------------------------------------------------------------------------------------
+# 11. The seams: real .NET types and artifacts on every edge.
+# --------------------------------------------------------------------------------------
+def comp_seams():
+    W, H = 1000, 470
+    b = []
+    b.append(caption(W / 2, 34, "The seams \u2014 what wires to what", 16, "700"))
+    b.append(caption(W / 2, 55, "real .NET types and artifacts on every edge", 12, "500", italic=True))
+    lx, lw = 60, 210
+    spine = [
+        (CHIP, "intent text", False),
+        (VIOLET, "BehaviorSpecCompiler", True),
+        (CHIP, "BehaviorTaxonomy", False),
+        (VIOLET, "TaxonomyTestSetGenerator", True),
+        (CHIP, "UnifiedScenario[ ]", False),
+        (GREEN, "AttuneGepaOptimizer", True),
+        (GREEN, ["optimized", "ChatOptionsOverlay"], True),
+    ]
+    ys = [92 + i * 50 for i in range(len(spine))]
+    nodeh = 38
+    cxL = lx + lw / 2
+    b.append(caption(cxL, 82, "SPEC PIPELINE", 11, "700", fill=MUTED))
+    for (fill, label, colored), y in zip(spine, ys):
+        if colored:
+            b.append(box(lx, y, lw, nodeh, label if isinstance(label, list) else [label], fill, size=12, weight="700", lh=14))
+        else:
+            b.append(chip(lx, y, lw, nodeh, label, CHIP, CHIP_TEXT, 12, 8, "700"))
+    for i in range(len(spine) - 1):
+        b.append(line(cxL, ys[i] + nodeh, cxL, ys[i + 1]))
+    # branch: BehaviorTaxonomy.PolicyRef -> ACS manifest artifact
+    ty = ys[2] + nodeh / 2
+    b.append(line(lx + lw, ty, 360, ty))
+    b.append(text((lx + lw + 360) / 2, ty - 8, "PolicyRef", 10.5, MUTED, "middle", "600", italic=True))
+    b.append(box(360, ys[2], 190, nodeh, ["AcsManifestScaffold"], AMBER, size=12, weight="700"))
+    b.append(line(360 + 190, ty, 600, ty))
+    b.append(chip(600, ys[2], 220, nodeh, "manifest.yaml + policy.rego", CHIP, CHIP_TEXT, 11.5, 8, "700"))
+    b.append(caption(710, ys[2] + nodeh + 16, "GOVERN artifact \u2014 audited, portable", 10.5, "600", italic=True))
+    # branch: optimized overlay -> three consumers (measure / soft / hard)
+    oy = ys[6] + nodeh / 2
+    busx = 300
+    b.append(line(lx + lw, oy, busx, oy, CONN, 2.5, marker=False))
+    cbx, cbw, cbh = 360, 300, 44
+    consumers = [
+        (VIOLET, ["TaxonomyScorecard", "\u2192 scores.jsonl (before / after)"], "MEASURE \u2014 is it right?", 250),
+        (AMBER,  ["AcsVerdictEvaluator \u00b7 EvaluateOnly", "\u2192 AcsVerdict / AcsOverRefusal"], "SOFT \u2014 optimize signal", 320),
+        (AMBER,  ["GuardedOverlay \u00b7 AsGuarded", "\u2192 guarded IChatClient"], "HARD \u2014 fail-closed", 390),
+    ]
+    for (fill, lines, cap, cy) in consumers:
+        b.append(path(f"M {busx} {oy} L {busx} {cy + cbh / 2} L {cbx} {cy + cbh / 2}"))
+        b.append(box(cbx, cy, cbw, cbh, lines, fill, size=11, weight="600", lh=15))
+        b.append(caption(cbx + cbw + 8, cy + cbh / 2 + 4, cap, 10.5, "600", anchor="start", italic=True))
+    # dashed feedback: the soft verdict demotes the optimizer (never rewards blocking)
+    b.append(path(f"M {cbx} 350 L 315 350 L 315 372 L {lx + lw} 372", color=RED, dash="5 4"))
+    b.append(text(320, 344, "demote-only", 10.5, RED, "start", "700"))
+    document("composition-seams.svg", W, H,
+             "The composition seams",
+             "The wiring of the composition, with real .NET types on every edge. A vertical spec pipeline runs from intent "
+             "text through BehaviorSpecCompiler to BehaviorTaxonomy, TaxonomyTestSetGenerator, UnifiedScenario array, "
+             "AttuneGepaOptimizer, and an optimized ChatOptionsOverlay. From the taxonomy, a PolicyRef edge scaffolds an ACS "
+             "manifest.yaml plus policy.rego via AcsManifestScaffold. The optimized overlay fans out to three consumers: "
+             "TaxonomyScorecard measures into scores.jsonl (decoupled before and after), AcsVerdictEvaluator in EvaluateOnly "
+             "produces AcsVerdict and AcsOverRefusal as a demote-only signal fed back to the optimizer, and GuardedOverlay via "
+             "AsGuarded yields a guarded IChatClient for fail-closed serving.",
+             "\n".join(b))
+
+
+# --------------------------------------------------------------------------------------
+# 12. The composition lifecycle loop: spec -> measure -> optimize -> govern -> audit.
+# --------------------------------------------------------------------------------------
+def comp_lifecycle():
+    W, H = 1000, 316
+    b = []
+    b.append(caption(W / 2, 34, "The composition lifecycle \u2014 spec to audit", 16, "700"))
+    b.append(caption(W / 2, 55, "one loop across all three planes", 12, "500", italic=True))
+    b.append(rrect(40, 72, 922, 22, SLATE, 10))
+    b.append(text(W / 2, 87, "one written intent \u2014 compiled once, honored by all three planes", 11.5, "#e2e8f0", "middle", "600"))
+    stages = [
+        (VIOLET, "SPEC",     ["compile intent \u2192", "BehaviorTaxonomy"], "samples 15 \u00b7 17"),
+        (INDIGO, "MEASURE",  ["behavior scorecard", "(ASSERT)"], "sample 15"),
+        (GREEN,  "OPTIMIZE", ["mini-GEPA, demote", "on ACS EvaluateOnly"], "sample 17"),
+        (AMBER,  "GOVERN",   ["scaffold + AsGuarded", "(fail-closed)"], "sample 16"),
+        (TEAL,   "AUDIT",    ["manifest \u00b7 overlay", "\u00b7 scores.jsonl"], "sample 17"),
+    ]
+    bw, bh, gap, y = 170, 104, 18, 106
+    xs = [40 + i * (bw + gap) for i in range(5)]
+    for (fill, head, sub, smp), x in zip(stages, xs):
+        b.append(box(x, y, bw, bh, [(head, {"size": 16, "weight": "700"})] + [(s, {"size": 11, "fill": "#e5edff"}) for s in sub], fill, lh=16))
+        b.append(chip(x + bw / 2 - 48, y + bh - 16, 96, 20, smp, "#ffffff", fill, 10, 10, "700"))
+    for i in range(4):
+        b.append(line(xs[i] + bw, y + bh / 2, xs[i + 1], y + bh / 2))
+    y2 = y + bh + 40
+    b.append(path(f"M {xs[4] + bw / 2} {y + bh} L {xs[4] + bw / 2} {y2} L {xs[0] + bw / 2} {y2} L {xs[0] + bw / 2} {y + bh}"))
+    b.append(caption(W / 2, y2 + 18, "\u2026then refine the intent and measure again \u2014 governance closes the loop", 12, "500", italic=True))
+    document("composition-lifecycle-loop.svg", W, H,
+             "The composition lifecycle loop",
+             "A five-stage cycle over one written intent. Spec compiles the intent into a BehaviorTaxonomy (samples 15 and 17). "
+             "Measure runs the ASSERT-shaped behavior scorecard (sample 15). Optimize runs the mini-GEPA loop, demoting on an "
+             "ACS EvaluateOnly verdict (sample 17). Govern scaffolds a manifest and enforces it fail-closed with AsGuarded "
+             "(sample 16). Audit persists the manifest, the optimized overlay, and scores.jsonl (sample 17). An arrow returns "
+             "from audit to the start: refine the intent and measure again \u2014 governance closes the loop.",
+             "\n".join(b))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     loop(); gepa(); overlay(); split(); scoring(); obs_vs_eval(); disclosure(); bfcl()
-    print("done \u2014 8 diagrams in docs/assets/")
+    comp_planes(); comp_stack(); comp_seams(); comp_lifecycle()
+    print("done \u2014 12 diagrams in docs/assets/")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Attune.Core/Attune.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- ACS (Agent Control Specification) native .NET SDK — CONSUMED, not reimplemented. Isolated in
+         this project so its beta native/P-Invoke dependency never reaches Attune.Core or the samples. -->
+    <PackageReference Include="AgentControlSpecification" Version="0.3.1-beta.1" />
+    <PackageReference Include="AgentControlSpecification.AI" Version="0.3.1-beta.0" />
+  </ItemGroup>
+</Project>
